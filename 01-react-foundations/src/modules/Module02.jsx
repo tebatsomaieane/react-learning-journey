@@ -63,7 +63,7 @@ export default function Module02() {
             const greet = (name) => "Hello, " + name;
 
             // Template literals: embed expressions inside dollar-brace placeholders
-            const message = \`\${greet("Ada")} - welcome to \${appName}\`;
+            const message = \`\${greet("Tebatso")} - welcome to \${appName}\`;
 
             // Ternary: a value, not a statement
             const status = visits > 0 ? "returning" : "new";
@@ -115,7 +115,7 @@ export default function Module02() {
         <CodeBlock
           label="Destructuring and spread"
           code={`
-            const user = { name: "Ada", role: "Engineer", city: "Cape Town" };
+            const user = { name: "Tebatso", role: "Engineer", city: "Cape Town" };
 
             // Object destructuring (props use this constantly)
             const { name, role } = user;
@@ -148,7 +148,7 @@ export default function Module02() {
         <CodeBlock
           label="Safe access and safe updates"
           code={`
-            const profile = { name: "Ada", address: null };
+            const profile = { name: "Tebatso", address: null };
 
             // Optional chaining: stops instead of throwing
             const city = profile.address?.city; // undefined, no crash

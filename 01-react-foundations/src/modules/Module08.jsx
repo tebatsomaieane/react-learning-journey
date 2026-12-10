@@ -95,7 +95,7 @@ function RegistrationDemo() {
             className={"input" + (errors.name ? " is-invalid" : "")}
             value={form.name}
             onChange={handleChange}
-            placeholder="Ada Lovelace"
+            placeholder="Tebatso Maieane"
             aria-invalid={Boolean(errors.name)}
           />
           {errors.name && <span className="field__error">{errors.name}</span>}
@@ -110,7 +110,7 @@ function RegistrationDemo() {
             className={"input" + (errors.email ? " is-invalid" : "")}
             value={form.email}
             onChange={handleChange}
-            placeholder="ada@example.com"
+            placeholder="tebatso@example.com"
             aria-invalid={Boolean(errors.email)}
           />
           {errors.email && <span className="field__error">{errors.email}</span>}

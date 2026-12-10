@@ -1208,6 +1208,9 @@ img {
 .project-card__thumb--alt {
   background: linear-gradient(135deg, #0ea5e9, #22d3ee);
 }
+.project-card__thumb--budget {
+  background: linear-gradient(135deg, #16a34a, #84cc16);
+}
 .project-card__thumb--muted {
   background: linear-gradient(135deg, #94a3b8, #64748b);
 }

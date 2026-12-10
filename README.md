@@ -11,7 +11,7 @@ from scratch.
 
 | Folder | Topic | Status |
 | --- | --- | --- |
-| [`01-react-foundations`](./01-react-foundations/) | React foundations, hooks, and two beginner projects | Done |
+| [`01-react-foundations`](./01-react-foundations/) | React foundations, hooks, and three beginner projects | Done |
 | [`02-routing-and-apis`](./02-routing-and-apis/) | React Router, protected routes, real API fetching | Done |
 | [`03-advanced-state`](./03-advanced-state/) | Context + reducer and Zustand state patterns | Done |
 | [`04-fullstack-projects`](./04-fullstack-projects/) | React + Express CRUD app (full-stack basics) | Done |

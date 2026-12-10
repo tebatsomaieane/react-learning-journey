@@ -20,7 +20,7 @@ export default function Roadmap({ completed = [] }) {
       <PageHeader
         eyebrow="Course map"
         title="The complete React roadmap"
-        intro="Fifteen modules take you from 'what is React?' to professional, full-stack React. This folder implements Modules 1-9 and both beginner projects; the rest are the next milestones."
+        intro="Fifteen modules take you from 'what is React?' to professional, full-stack React. This folder implements Modules 1-9 and all three beginner projects; the rest are the next milestones."
         meta={
           <>
             <Badge variant="primary">{modules.length} modules</Badge>
@@ -87,9 +87,9 @@ export default function Roadmap({ completed = [] }) {
         <div className="section__header">
           <div>
             <div className="section__eyebrow">Projects</div>
-            <h2 className="section__title">Five projects, increasing in difficulty</h2>
+            <h2 className="section__title">Six projects, increasing in difficulty</h2>
             <p className="section__desc">
-              The two beginner projects are built. The remaining three are the
+              The three beginner projects are built. The remaining three are the
               practical targets for the intermediate and advanced modules.
             </p>
           </div>

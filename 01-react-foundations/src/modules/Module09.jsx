@@ -94,7 +94,7 @@ function RefDemo() {
           className="input"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Ada"
+          placeholder="Tebatso"
         />
       </div>
       <div className="row">

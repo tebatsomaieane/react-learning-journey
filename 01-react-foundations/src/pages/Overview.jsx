@@ -193,7 +193,7 @@ export default function Overview({ completed }) {
 
       <Callout variant="info" title="This is folder 01 of the journey">
         <p style={{ margin: 0 }}>
-          Modules 1-9 and the two beginner projects live here. Modules 10-15 and
+          Modules 1-9 and the three beginner projects live here. Modules 10-15 and
           the intermediate/advanced projects appear on the roadmap and will be
           built in later folders. Open the{" "}
           <a href="#/roadmap">full roadmap</a> to see the whole path.

@@ -126,7 +126,7 @@ export default function Module03() {
         <CodeBlock
           label="Expressions allowed in JSX"
           code={`
-            const name = "Ada";
+            const name = "Tebatso";
             const items = ["a", "b"];
 
             return (
@@ -258,7 +258,7 @@ function JSDemo() {
           className="input"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="e.g. Ada"
+          placeholder="e.g. Tebatso"
         />
       </div>
 

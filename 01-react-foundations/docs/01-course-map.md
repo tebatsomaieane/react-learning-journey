@@ -146,14 +146,18 @@ Geocoding search plus live current conditions from Open-Meteo; loading and
 error states; request cancellation. Practises modules 2, 5, 7, 9 and introduces
 data fetching ahead of module 10. See `docs/05-project-weather.md`.
 
-### 3. E-commerce frontend (Intermediate, planned)
+### 3. BudgetTracker (Beginner-Intermediate, built)
+Record money in and money out, derive totals and balance, and filter by
+transaction type; persist with `localStorage`. Practises modules 2, 6, 7, 8 and 9.
+
+### 4. E-commerce frontend (Intermediate, planned)
 Product listings, product details, cart with totals, search and filtering,
 shared state with Context or Zustand.
 
-### 4. Admin dashboard (Intermediate-Advanced, planned)
+### 5. Admin dashboard (Intermediate-Advanced, planned)
 Authentication, role-based UI, CRUD tables, charts, API integration.
 
-### 5. Full-stack service marketplace (Advanced capstone, planned)
+### 6. Full-stack service marketplace (Advanced capstone, planned)
 Customer and provider accounts, registration and login, service listings,
 requests and messaging, backend and database integration, deployment.
 

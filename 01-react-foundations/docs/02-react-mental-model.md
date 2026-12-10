@@ -191,11 +191,11 @@ update.
 ```js
 // Wrong for React state
 tasks.push(newTask);
-user.name = "Ada";
+user.name = "Tebatso";
 
 // Right: create a new value
 setTasks([...tasks, newTask]);
-setUser({ ...user, name: "Ada" });
+setUser({ ...user, name: "Tebatso" });
 ```
 
 Common immutable operations:

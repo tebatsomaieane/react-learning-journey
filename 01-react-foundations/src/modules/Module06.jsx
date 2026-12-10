@@ -133,7 +133,7 @@ function TagsDemo() {
 // 3. Object state (spread updates)
 // ---------------------------------------------------------------------------
 function ProfileDemo() {
-  const [profile, setProfile] = useState({ name: "Ada", online: false });
+  const [profile, setProfile] = useState({ name: "Tebatso", online: false });
 
   function toggleOnline() {
     // Spread the old object, override one field.
@@ -238,7 +238,7 @@ export default function Module06() {
           code={`
             // Numbers / strings / booleans
             setCount(count + 1);
-            setName("Bob");
+            setName("Thabo");
             setOpen(true);
 
             // Arrays: add, remove, replace
@@ -249,7 +249,7 @@ export default function Module06() {
             ));
 
             // Objects: copy then override
-            setUser({ ...user, name: "Ada" });
+            setUser({ ...user, name: "Tebatso" });
 
             // Functional updates: use when the next value depends on the previous
             setCount((current) => current + 1);
@@ -258,7 +258,7 @@ export default function Module06() {
         <Callout variant="danger" title="Never mutate state">
           <p style={{ margin: 0 }}>
             <code>items.push(x)</code>, <code>items[0].done = true</code> and{" "}
-            <code>user.name = "Ada"</code> all mutate the existing value. React
+            <code>user.name = "Tebatso"</code> all mutate the existing value. React
             compares the <em>reference</em> to decide whether to re-render, so
             mutation can leave the screen stale. Always create a new array/object.
           </p>

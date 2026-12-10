@@ -240,8 +240,8 @@ export const modules = [
   },
 ];
 
-// The five practical projects from the course plan. Only the two beginner
-// projects are built here; the rest are documented as the next milestones.
+// The practical projects from the course plan. The beginner projects are built
+// here; the rest are documented as the next milestones.
 export const projects = [
   {
     id: "taskpocket",
@@ -273,6 +273,22 @@ export const projects = [
       "Live current conditions",
       "Loading and error states",
       "Request cancellation with AbortController",
+    ],
+  },
+  {
+    id: "budget",
+    title: "BudgetTracker",
+    level: "Beginner - Intermediate",
+    status: "available",
+    path: "/projects/budget",
+    thumb: "budget",
+    summary:
+      "A budget tracker that records money in and money out and derives the balance.",
+    features: [
+      "Add income and expenses",
+      "Derived totals and balance",
+      "Filter by transaction type",
+      "Persist records in localStorage",
     ],
   },
   {

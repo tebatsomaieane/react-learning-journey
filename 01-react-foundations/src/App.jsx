@@ -27,6 +27,7 @@ import NotFound from "./pages/NotFound";
 
 import TaskPocket from "./projects/TaskPocket";
 import Weather from "./projects/Weather";
+import BudgetTracker from "./projects/BudgetTracker";
 
 import Module01 from "./modules/Module01";
 import Module02 from "./modules/Module02";
@@ -60,6 +61,7 @@ function getPageTitle(path) {
   if (path === "/projects") return "Projects";
   if (path === "/projects/taskpocket") return "TaskPocket";
   if (path === "/projects/weather") return "Weather forecaster";
+  if (path === "/projects/budget") return "BudgetTracker";
 
   const match = path.match(/^\/module\/(\d+)$/);
   if (match) {
@@ -109,6 +111,8 @@ export default function App() {
     content = <TaskPocket />;
   } else if (path === "/projects/weather") {
     content = <Weather />;
+  } else if (path === "/projects/budget") {
+    content = <BudgetTracker />;
   } else if (moduleMatch) {
     const id = Number(moduleMatch[1]);
     const module = availableModules.find((item) => item.id === id);

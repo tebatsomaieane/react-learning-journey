@@ -5,8 +5,8 @@ guide, part runnable playground: every lesson explains a concept, shows the
 syntax, walks through the code, and gives you a live demo you can poke at.
 
 This is **folder 01** of the `react-learning-journey`. It covers Modules 1-9 of
-the full 15-module course and builds the two beginner projects (TaskPocket and
-the Weather forecaster). Modules 10-15 and the intermediate/advanced projects
+the full 15-module course and builds the three beginner projects (TaskPocket,
+the Weather forecaster and BudgetTracker). Modules 10-15 and the intermediate/advanced projects
 are documented in the roadmap and belong to later folders.
 
 The goal is **understanding, not copy-paste**. Every file explains *why* it is
@@ -18,8 +18,8 @@ written the way it is.
 
 - **9 interactive lessons** - components, JSX, props, events, state, lists,
   forms, and hooks. Each lesson follows the same study structure.
-- **2 runnable projects** - TaskPocket (to-do) and a live Weather forecaster
-  powered by the key-free Open-Meteo API.
+- **3 runnable projects** - TaskPocket (to-do), a live Weather forecaster
+  powered by the key-free Open-Meteo API, and BudgetTracker.
 - **1 app shell** - a small custom hash router, dark/light theme, persistent
   progress tracking, and a responsive layout.
 - **5 documentation files** in [`docs/`](./docs) - course map, React mental
@@ -83,9 +83,10 @@ Open the URL Vite prints (usually http://localhost:5173). Other scripts:
 | --- | --------------------------- | ----------------------- | ------- |
 | 1   | TaskPocket (to-do)          | Beginner                | Built   |
 | 2   | Weather forecaster          | Beginner - Intermediate | Built   |
-| 3   | E-commerce frontend         | Intermediate            | Planned |
-| 4   | Admin dashboard             | Intermediate - Advanced | Planned |
-| 5   | Full-stack service marketplace | Advanced capstone    | Planned |
+| 3   | BudgetTracker (budget)      | Beginner - Intermediate | Built   |
+| 4   | E-commerce frontend         | Intermediate            | Planned |
+| 5   | Admin dashboard             | Intermediate - Advanced | Planned |
+| 6   | Full-stack service marketplace | Advanced capstone    | Planned |
 
 The app's **Roadmap** page (and `docs/01-course-map.md`) expands each module
 with its key concepts.
@@ -116,7 +117,7 @@ control. Progress is saved in `localStorage`.
 ```text
 01-react-foundations/
 ├── docs/
-│   ├── 01-course-map.md          Full 15-module and 5-project plan
+│   ├── 01-course-map.md          Full 15-module and 6-project plan
 │   ├── 02-react-mental-model.md  Virtual DOM, reconciliation, SPA, declarative UI
 │   ├── 03-javascript-for-react.md JavaScript features used in React
 │   ├── 04-project-taskpocket.md  Project 1 walkthrough
@@ -139,13 +140,14 @@ control. Progress is saved in `localStorage`.
 │   │   └── Module01.jsx ... Module09.jsx
 │   ├── pages/
 │   │   ├── Overview.jsx          Landing page
-│   │   ├── Roadmap.jsx           All 15 modules + 5 projects
+│   │   ├── Roadmap.jsx           All 15 modules + 6 projects
 │   │   ├── ProjectsPage.jsx      Projects index
 │   │   ├── ModulePage.jsx        Shared lesson frame
 │   │   └── NotFound.jsx          404 for unknown routes
 │   ├── projects/
 │   │   ├── TaskPocket.jsx        Project 1
-│   │   └── Weather.jsx           Project 2
+│   │   ├── Weather.jsx           Project 2
+│   │   └── BudgetTracker.jsx     Project 3
 │   ├── App.jsx                   Shared state + route switch
 │   ├── index.css                 Design system + layout + project styles
 │   └── main.jsx                  Entry point (createRoot + StrictMode)
@@ -204,7 +206,8 @@ If you are new to the repo:
 2. `src/data/curriculum.js` - the content model.
 3. `src/pages/Overview.jsx` and `src/components/layout/Sidebar.jsx` - layout.
 4. Module lessons 1 to 9, in order.
-5. `src/projects/TaskPocket.jsx`, then `src/projects/Weather.jsx`.
+5. `src/projects/TaskPocket.jsx`, then `src/projects/Weather.jsx`, then
+   `src/projects/BudgetTracker.jsx`.
 
 Then read the docs for the deeper explanations.
 

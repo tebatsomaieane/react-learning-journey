@@ -11,6 +11,7 @@ import Icon from "../ui/Icon";
 const THUMB_CLASSES = {
   taskpocket: "project-card__thumb",
   weather: "project-card__thumb project-card__thumb--alt",
+  budget: "project-card__thumb project-card__thumb--budget",
   muted: "project-card__thumb project-card__thumb--muted",
 };
 

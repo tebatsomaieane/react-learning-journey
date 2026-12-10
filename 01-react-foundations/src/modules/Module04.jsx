@@ -43,7 +43,7 @@ function ClearButton({ onClear }) {
 }
 
 function PropsDemo() {
-  const [name, setName] = useState("Ada");
+  const [name, setName] = useState("Tebatso");
 
   return (
     <Demo label="Parent -> child data flow">
@@ -90,7 +90,7 @@ export default function Module04() {
           label="Passing and receiving props"
           code={`
             // Parent: pass values as attributes
-            <UserCard name="Ada" role="Engineer" />
+            <UserCard name="Tebatso" role="Engineer" />
 
             // Child: receive them as one object
             function UserCard(props) {
@@ -160,7 +160,7 @@ export default function Module04() {
       <LessonSection step={4} title="Explanation - props are read-only">
         <p>
           When React calls your component, it hands you a props object. Treat it
-          as a snapshot. If you write <code>props.name = "Bob"</code>, you are
+          as a snapshot. If you write <code>props.name = "Thabo"</code>, you are
           mutating data you do not own, and React will not re-render correctly.
         </p>
         <p>
@@ -178,7 +178,7 @@ export default function Module04() {
           label="The shape of the demo"
           code={`
             function PropsDemo() {
-              const [name, setName] = useState("Ada");
+              const [name, setName] = useState("Tebatso");
 
               return (
                 <>

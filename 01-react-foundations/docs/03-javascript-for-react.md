@@ -21,8 +21,8 @@ visits = visits + 1;
 `const` prevents reassignment of the *binding*, not mutation of the value:
 
 ```js
-const user = { name: "Ada" };
-user.name = "Grace";   // allowed (mutation)
+const user = { name: "Tebatso" };
+user.name = "Lerato";   // allowed (mutation)
 // user = {};          // not allowed (reassignment)
 ```
 
@@ -55,11 +55,11 @@ in React anyway.
 
 ```js
 const numbers = [4, 7, 10];
-const user = { name: "Ada", role: "Engineer" };
+const user = { name: "Tebatso", role: "Engineer" };
 
 numbers[0];          // 4
 numbers.length;      // 3
-user.name;           // "Ada"
+user.name;           // "Tebatso"
 user["role"];        // "Engineer"
 ```
 
@@ -101,7 +101,7 @@ const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title));
 ## 4. Destructuring
 
 ```js
-const user = { name: "Ada", role: "Engineer", city: "Cape Town" };
+const user = { name: "Tebatso", role: "Engineer", city: "Cape Town" };
 
 // Object destructuring
 const { name, role } = user;
@@ -124,7 +124,7 @@ const [first, second] = [10, 20];
 ## 5. Spread and rest
 
 ```js
-const user = { name: "Ada", role: "Engineer" };
+const user = { name: "Tebatso", role: "Engineer" };
 const promoted = { ...user, role: "Senior Engineer" };
 
 const numbers = [4, 7, 10];
@@ -154,7 +154,7 @@ function Button({ label, ...rest }) {
 ## 6. Template literals
 
 ```js
-const name = "Ada";
+const name = "Tebatso";
 const message = `Hello, ${name}! You have ${2 + 3} new messages.`;
 ```
 
@@ -296,7 +296,7 @@ setItems(
 );
 
 // Update an object
-setUser({ ...user, name: "Ada" });
+setUser({ ...user, name: "Tebatso" });
 
 // Nested update
 setUser({
