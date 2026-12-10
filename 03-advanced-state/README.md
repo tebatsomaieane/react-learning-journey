@@ -17,6 +17,7 @@ npm run dev
 
 ## Structure
 
-- `src/store/cartContext.jsx` - context + reducer cart
+- `src/store/cartContext.js` - cart context + `useCart` hook
+- `src/components/CartProvider.jsx` - cart reducer + provider
 - `src/store/useTodoStore.js` - Zustand store
 - `src/components/CartDemo.jsx` / `ZustandDemo.jsx` - UI
