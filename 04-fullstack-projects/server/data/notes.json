@@ -1,4 +1,1 @@
-﻿[
-  { "id": "seed-1", "title": "Welcome to the full-stack lab", "body": "This note came from the Express API.", "createdAt": "2026-01-01T00:00:00.000Z" },
-  { "id": "seed-2", "title": "Try adding your own", "body": "Your notes are saved to server/data/notes.json.", "createdAt": "2026-01-01T00:00:00.000Z" }
-]
+[]
