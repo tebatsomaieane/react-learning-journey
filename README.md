@@ -10,7 +10,7 @@ rebuild every project from scratch, and show a clear, honest progression from
 beginner to full-stack developer.
 
 **Stack:** React 19, Vite 8, React Router 7, Zustand 5, Node.js, Express 4,
-plain CSS, Oxlint.
+SQLite (`node:sqlite`), JWT, Zod, Vitest, plain CSS, Oxlint.
 
 ---
 
@@ -22,7 +22,7 @@ plain CSS, Oxlint.
 | 2 | [`02-routing-and-apis`](./02-routing-and-apis/) | 10-11 | React Router, protected routes, real API fetching | Built |
 | 3 | [`03-advanced-state`](./03-advanced-state/) | 12 | Context + `useReducer` and Zustand | Built |
 | 4 | [`04-fullstack-projects`](./04-fullstack-projects/) | 10 applied | React + Express CRUD with file persistence | Built |
-| 5 | `05-express-and-apis` | 10, 14, 15 | Express deep dive, REST design, auth, database, testing, deployment | Planned |
+| 5 | [`05-express-and-apis`](./05-express-and-apis/) | 10, 14, 15 | Layered Express + SQLite API with JWT auth and tests | Built |
 
 See [`ROADMAP.md`](./ROADMAP.md) for the full module-to-stage map, what each
 stage proves, and the design plan for the next stage.
@@ -50,7 +50,7 @@ stage proves, and the design plan for the next stage.
 | 2. Routing & APIs | `BrowserRouter`, nested/layout routes, `useParams`, `useNavigate`, `NavLink`, 404s, protected routes with redirect + return-to-page, `fetch` with loading/error states, `AbortController` |
 | 3. Advanced state | Context API, `useReducer` with named actions, derived totals, Zustand store with selectors, when to choose each tool |
 | 4. Full-Stack Basics | React client consuming a REST API, Express routes, server-side validation, JSON file persistence, Vite dev proxy, client/server separation |
-| 5. Express & APIs (planned) | Layered Express architecture, validation, auth, SQL persistence, automated tests, deployment |
+| 5. Express & APIs | Layered Express architecture, SQLite schema with foreign keys, JWT auth with hashed passwords, Zod validation, ownership rules, pagination, Vitest + Supertest tests |
 
 ---
 
@@ -95,7 +95,16 @@ npm run dev
 Vite prints the local URL (usually http://localhost:5173). The full-stack client
 proxies `/api` to the Express server on http://localhost:4000.
 
-Each folder's README explains its scripts and structure in more detail.
+```bash
+# Stage 5 - Task Manager API (layered Express + SQLite + JWT + tests)
+cd 05-express-and-apis
+npm install
+npm run dev      # API on http://localhost:4000
+npm test         # 21 Vitest + Supertest tests
+```
+
+Stage 5 needs **Node.js 22.5+** because it uses the built-in `node:sqlite`
+driver. Each folder's README explains its scripts and structure in more detail.
 
 ---
 
@@ -134,9 +143,9 @@ The rule for the whole repo: *if you cannot explain it, you do not know it yet.*
 
 ## Status and honesty
 
-Stages 1-4 are built and runnable. Stage 5 (Express and production APIs) is the
-next milestone and is documented in [`ROADMAP.md`](./ROADMAP.md).
+Stages 1-5 are built and runnable. Stage 5 ships a tested Task Manager API; the
+remaining work there is PostgreSQL, deployment/CI, and a React client, all
+described in [`ROADMAP.md`](./ROADMAP.md).
 
-Not included yet: TypeScript, a database, authentication with real credentials,
-and an automated test suite. Those are planned for Stage 5 and later, and are
-called out in the roadmap rather than hidden.
+Not included yet: TypeScript, a production database, and deployment. Those are
+planned and called out in the roadmap rather than hidden.

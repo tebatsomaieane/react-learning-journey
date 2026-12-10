@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local SQLite database (created at runtime)
+data/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store

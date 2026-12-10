@@ -16,7 +16,7 @@ comes next**. Each stage maps to course modules and ships its own runnable folde
 | 2 | `02-routing-and-apis` | 10-11 | Router, URL params, protected routes, fetching, cancellation | 1 app | Built |
 | 3 | `03-advanced-state` | 12 | Context, `useReducer`, Zustand | 2 focused demos | Built |
 | 4 | `04-fullstack-projects` | 10 applied | React + Express, REST, validation, JSON persistence | Client/server app | Built |
-| 5 | `05-express-and-apis` | 10, 14, 15 | Express architecture, validation, auth, SQL, tests, deploy | Production-style API + client | Next |
+| 5 | `05-express-and-apis` | 10, 14, 15 | Express, SQLite, JWT, validation, tests | Task Manager REST API | Built |
 
 ---
 
@@ -87,13 +87,36 @@ validation on the server, and a clean local full-stack workflow.
 
 ---
 
-## Stage 5 - Express & Production APIs (Next)
+## Stage 5 - Express & Production APIs (Built)
 
-**Folder (planned):** `05-express-and-apis` · **Modules 10, 14, 15**
+**Folder:** [`05-express-and-apis`](./05-express-and-apis/) · **Modules 10, 14, 15**
 
-This is the current focus. The goal is to rebuild the Stage 4 ideas as a
-production-style API with clear architecture and real testing, then connect a
-React client to it.
+Built as a layered **Task Manager API**: users own projects, projects contain
+tasks, and every request is validated, authorized, and tested. It uses
+`node:sqlite` (built into Node 22.5+) for persistence, bcrypt + JWT for auth,
+Zod for validation, and a 21-test Vitest + Supertest suite.
+
+**What is shipped**
+
+- Layered architecture: routes -> controllers -> services -> repositories -> db,
+  assembled in a single composition root (`createApp({ db, config })`).
+- SQL schema with foreign keys and `ON DELETE CASCADE`; ownership enforced in
+  services.
+- JWT authentication (hashed passwords, generic login errors), protected routes.
+- Validation at the boundary for body, params, and query.
+- Task filtering, sorting, and pagination with an allow-listed SQL builder.
+- Consistent error shape and a tested request lifecycle.
+
+**Remaining within this stage**
+
+1. **PostgreSQL + migrations** - replace the SQLite file, keep the repository
+   interface so services do not change.
+2. **Deployment and CI** - environment configuration, logging, CORS hardening,
+   and a pipeline that runs lint + tests.
+3. **React client** - reuse the Stage 1-3 patterns against this API.
+
+The learning plan below is the reference the build followed; items 1-7 are
+demonstrated in the shipped API.
 
 **Learning plan**
 
@@ -115,15 +138,14 @@ React client to it.
 8. **Deployment** - configuration, logging, CORS hardening, and deploying the
    API and client.
 
-**Candidate project**
+**Delivered project**
 
-A **Task Manager API** (or a focused **Service Marketplace API**): users,
-projects, tasks, ownership rules, validation, pagination, and auth, paired with a
-React client from earlier stages. It should demonstrate the full slice - UI,
-HTTP, business logic, and database - with tests.
+The **Task Manager API** in `05-express-and-apis`: users, projects, tasks,
+ownership rules, validation, pagination, and auth - the full slice from HTTP to
+business logic to database, with an automated test suite.
 
-**What it will prove:** designing and shipping a real API, not just CRUD routes -
-separation of concerns, security, testing, and deployment.
+**What it proves:** designing and shipping a real API, not just CRUD routes -
+separation of concerns, security, testing, and sound data modelling.
 
 ---
 
