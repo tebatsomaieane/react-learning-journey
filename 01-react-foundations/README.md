@@ -1,13 +1,17 @@
 # React Foundations Lab
 
+> **Stage 1** · Course Modules 1-9 · React core, hooks, and three beginner
+> projects.
+
 An interactive, heavily commented React learning repository. It is part study
 guide, part runnable playground: every lesson explains a concept, shows the
 syntax, walks through the code, and gives you a live demo you can poke at.
 
-This is **folder 01** of the `react-learning-journey`. It covers Modules 1-9 of
-the full 15-module course and builds the three beginner projects (TaskPocket,
-the Weather forecaster and BudgetTracker). Modules 10-15 and the intermediate/advanced projects
-are documented in the roadmap and belong to later folders.
+This is **Stage 1** of the `react-learning-journey`. It covers Modules 1-9 of the
+full 15-module course and builds the three beginner projects (TaskPocket, the
+Weather Forecaster and Budget Tracker). Modules 10-15 and the
+intermediate/advanced projects are documented in the roadmap and belong to later
+folders.
 
 The goal is **understanding, not copy-paste**. Every file explains *why* it is
 written the way it is.
@@ -18,8 +22,8 @@ written the way it is.
 
 - **9 interactive lessons** - components, JSX, props, events, state, lists,
   forms, and hooks. Each lesson follows the same study structure.
-- **3 runnable projects** - TaskPocket (to-do), a live Weather forecaster
-  powered by the key-free Open-Meteo API, and BudgetTracker.
+- **3 runnable projects** - TaskPocket (to-do), a live Weather Forecaster powered
+  by the key-free Open-Meteo API, and Budget Tracker.
 - **1 app shell** - a small custom hash router, dark/light theme, persistent
   progress tracking, and a responsive layout.
 - **5 documentation files** in [`docs/`](./docs) - course map, React mental
@@ -82,14 +86,27 @@ Open the URL Vite prints (usually http://localhost:5173). Other scripts:
 | #   | Project                     | Level                   | Status  |
 | --- | --------------------------- | ----------------------- | ------- |
 | 1   | TaskPocket (to-do)          | Beginner                | Built   |
-| 2   | Weather forecaster          | Beginner - Intermediate | Built   |
-| 3   | BudgetTracker (budget)      | Beginner - Intermediate | Built   |
+| 2   | Weather Forecaster          | Beginner - Intermediate | Built   |
+| 3   | Budget Tracker (budget)     | Beginner - Intermediate | Built   |
 | 4   | E-commerce frontend         | Intermediate            | Planned |
 | 5   | Admin dashboard             | Intermediate - Advanced | Planned |
 | 6   | Full-stack service marketplace | Advanced capstone    | Planned |
 
 The app's **Roadmap** page (and `docs/01-course-map.md`) expands each module
 with its key concepts.
+
+---
+
+## What this stage proves
+
+- **The React mental model:** declarative UI, the virtual DOM, and re-rendering
+  driven by state.
+- **Daily habits:** immutable updates, derived state, stable list keys, and
+  controlled inputs.
+- **Hooks in practice:** `useState`, `useEffect` with cleanup, `useRef`, and
+  custom hooks - with notes on when *not* to use an effect.
+- **Project discipline:** three finished apps that persist data, handle loading
+  and errors, and keep one source of truth.
 
 ---
 

@@ -60,8 +60,8 @@ function getPageTitle(path) {
   if (path === "/roadmap") return "Course roadmap";
   if (path === "/projects") return "Projects";
   if (path === "/projects/taskpocket") return "TaskPocket";
-  if (path === "/projects/weather") return "Weather forecaster";
-  if (path === "/projects/budget") return "BudgetTracker";
+  if (path === "/projects/weather") return "Weather Forecaster";
+  if (path === "/projects/budget") return "Budget Tracker";
 
   const match = path.match(/^\/module\/(\d+)$/);
   if (match) {

@@ -100,7 +100,7 @@ export default function BudgetTracker() {
     <div className="budget">
       <PageHeader
         eyebrow="Project 3 · Beginner - Intermediate"
-        title="BudgetTracker"
+        title="Budget Tracker"
         intro="Track money in and money out. Totals are calculated for you and every record is saved in your browser with localStorage."
         meta={
           <span className="badge badge--accent">

@@ -300,7 +300,7 @@ export default function Weather() {
     <div className="weather">
       <PageHeader
         eyebrow="Project 2 · Beginner - Intermediate"
-        title="Weather forecaster"
+        title="Weather Forecaster"
         intro="Search any city and get live current conditions from Open-Meteo, a free API that needs no key. It demonstrates real fetching, loading and error states."
         meta={
           <span className="badge badge--accent">

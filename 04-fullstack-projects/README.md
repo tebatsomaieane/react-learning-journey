@@ -1,36 +1,111 @@
-﻿# Full-Stack Projects
+﻿# Full-Stack Basics
 
-A minimal end-to-end app: React (Vite) client + Express API + JSON file storage.
+> **Stage 4** · Course Module 10 applied · React client + Express API + JSON
+> persistence.
+
+A minimal but complete end-to-end app: a React client consumes a REST API, the
+Express server owns the data and validation, and notes are stored in a JSON file.
+
+---
 
 ## Run
 
-Open two terminals:
+Requires Node.js 18+. Open **two terminals**.
 
 ```bash
-# 1) API
+# terminal 1 - the Express API on http://localhost:4000
 cd server
 npm install
 npm run dev
 ```
 
 ```bash
-# 2) Client
+# terminal 2 - the React client on http://localhost:5173
 cd client
 npm install
 npm run dev
 ```
 
-Client runs on Vite (http://localhost:5173) and proxies `/api` to the server on port 4000.
+The client proxies `/api` to the server (configured in `client/vite.config.js`)
+so you avoid CORS during local development.
+
+---
 
 ## What it demonstrates
 
-- React client consuming a real REST API (GET/POST/DELETE)
-- Express server with JSON routes and basic validation
-- Simple file-based persistence (`server/data/notes.json`)
-- Vite dev proxy for local full-stack development
+- **Client/server separation:** the React app handles UI; the API owns data and
+  rules.
+- **REST resources:** notes addressed by URL, with verbs mapping to actions.
+- **React data flow:** load on mount with `loading`, `error`, and `ready` states,
+  then keep the list in sync after create and delete.
+- **Server-side validation:** the API rejects requests without a title, because
+  client checks alone are not trustworthy.
+- **File persistence:** `server/data/notes.json` keeps the app dependency-light
+  while still surviving a restart.
+- **Dev proxy:** the client calls `/api/*` without CORS friction.
+
+---
+
+## API contract
+
+| Method | Path | Body | Success | Notes |
+| --- | --- | --- | --- | --- |
+| `GET` | `/api/health` | - | `200 { ok: true }` | Liveness check |
+| `GET` | `/api/notes` | - | `200 Note[]` | Newest first |
+| `POST` | `/api/notes` | `{ title, body? }` | `201 Note` | `400` if title is missing |
+| `DELETE` | `/api/notes/:id` | - | `204` | `404` if the note does not exist |
+
+A note is `{ id, title, body, createdAt }`.
+
+---
 
 ## Structure
 
-- `client/` React app
-- `server/` Express API (`index.js`) + `data/notes.json`
-- `docs/notes.md` learning notes
+```text
+04-fullstack-projects/
+├── client/                        React app (Vite)
+│   ├── src/App.jsx                Fetch, add, and delete notes
+│   ├── src/main.jsx
+│   ├── src/index.css
+│   └── vite.config.js             Dev proxy: /api -> http://localhost:4000
+├── server/                        Express API
+│   ├── index.js                   Routes, validation, file persistence
+│   └── data/notes.json            Stored notes
+├── docs/notes.md                  Written takeaways
+└── README.md
+```
+
+---
+
+## Key decisions
+
+- **The server is the source of truth.** The client optimistically updates its
+  list only after the API responds successfully.
+- **Validation lives at the boundary.** The API trims input and rejects an empty
+  title before touching storage.
+- **A JSON file is intentional.** It keeps the stage focused on HTTP and the
+  client/server boundary; a real database arrives in Stage 5.
+- **The proxy is a dev-only convenience.** In production the client would call a
+  deployed API origin instead.
+
+---
+
+## What this stage proves
+
+Understanding the full request path: UI to HTTP to business rules to storage and
+back, including error handling and the reason validation belongs on the server.
+
+---
+
+## Next stage
+
+Stage 5 replaces this JSON file with a SQL database, adds layered architecture,
+authentication, automated tests, and deployment. See
+[`ROADMAP.md`](../ROADMAP.md) for the plan.
+
+---
+
+## Notes
+
+- [`docs/notes.md`](./docs/notes.md) - concise takeaways for this stage.
+- Back to the [repository overview](../README.md) or the [roadmap](../ROADMAP.md).

@@ -141,12 +141,12 @@ Server Components, and an introduction to Next.js and Server Actions.
 Add, edit, delete, complete and filter tasks; persist with `localStorage`.
 Practises modules 2-8. See `docs/04-project-taskpocket.md`.
 
-### 2. Weather forecaster (Beginner-Intermediate, built)
+### 2. Weather Forecaster (Beginner-Intermediate, built)
 Geocoding search plus live current conditions from Open-Meteo; loading and
 error states; request cancellation. Practises modules 2, 5, 7, 9 and introduces
 data fetching ahead of module 10. See `docs/05-project-weather.md`.
 
-### 3. BudgetTracker (Beginner-Intermediate, built)
+### 3. Budget Tracker (Beginner-Intermediate, built)
 Record money in and money out, derive totals and balance, and filter by
 transaction type; persist with `localStorage`. Practises modules 2, 6, 7, 8 and 9.
 

@@ -277,7 +277,7 @@ export const projects = [
   },
   {
     id: "budget",
-    title: "BudgetTracker",
+    title: "Budget Tracker",
     level: "Beginner - Intermediate",
     status: "available",
     path: "/projects/budget",
