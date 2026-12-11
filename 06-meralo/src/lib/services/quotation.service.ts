@@ -1,7 +1,7 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { getPool } from "@/lib/db";
 import { ApiError } from "@/lib/api";
-import { computeTotals } from "@/lib/money";
+import { computeTotals, lineTotal } from "@/lib/money";
 import { addDays, effectiveStatus, toDateInput } from "@/lib/status";
 import {
   emptyToNull,
@@ -31,9 +31,10 @@ export async function listQuotations(
   const clauses = ["q.business_id = ?"];
   const params: (string | number)[] = [businessId];
 
-  if (filters.q) {
+  const search = filters.q?.trim().slice(0, 100);
+  if (search) {
     clauses.push("(q.reference LIKE ? OR c.name LIKE ? OR c.phone LIKE ?)");
-    const like = `%${filters.q}%`;
+    const like = `%${search}%`;
     params.push(like, like, like);
   }
 
@@ -120,10 +121,16 @@ async function insertItems(
   items: { description: string; quantity: number; unitPrice: number }[]
 ): Promise<void> {
   for (const [index, item] of items.entries()) {
-    const lineTotal = Math.round((item.quantity * item.unitPrice + Number.EPSILON) * 100) / 100;
     await connection.execute(
       "INSERT INTO quotation_items (quotation_id, description, quantity, unit_price, line_total, sort_order) VALUES (?, ?, ?, ?, ?, ?)",
-      [quotationId, item.description, item.quantity, item.unitPrice, lineTotal, index]
+      [
+        quotationId,
+        item.description,
+        item.quantity,
+        item.unitPrice,
+        lineTotal(item.quantity, item.unitPrice),
+        index,
+      ]
     );
   }
 }
@@ -211,24 +218,15 @@ export async function updateQuotation(
     const existing = rows[0];
     if (!existing) throw new ApiError(404, "Quotation not found.");
 
-    await connection.execute(
-      "UPDATE customers SET name = ?, phone = ?, email = ?, address = ? WHERE id = ?",
-      [
-        input.customer.name,
-        input.customer.phone,
-        emptyToNull(input.customer.email),
-        emptyToNull(input.customer.address),
-        existing.customer_id,
-      ]
-    );
-
+    const customerId = await resolveCustomerId(connection, businessId, input);
     const totals = computeTotals(input.items, input.discount);
     await connection.execute(
       `UPDATE quotations
-       SET issue_date = ?, valid_until = ?, description = ?, terms = ?, discount = ?,
+       SET customer_id = ?, issue_date = ?, valid_until = ?, description = ?, terms = ?, discount = ?,
            subtotal = ?, total = ?, language = ?
        WHERE business_id = ? AND id = ?`,
       [
+        customerId,
         input.issueDate,
         input.validUntil,
         emptyToNull(input.description),

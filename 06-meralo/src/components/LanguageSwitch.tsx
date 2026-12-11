@@ -41,11 +41,12 @@ export default function LanguageSwitch({
     variant === "light" ? "text-slate-500 hover:text-slate-800" : "text-slate-400 hover:text-white";
 
   return (
-    <div className={`flex items-center rounded-lg p-1 ${container}`}>
+    <div role="group" aria-label={dict["common.language"]} className={`flex items-center rounded-lg p-1 ${container}`}>
       <button
         type="button"
         disabled={disabled}
         onClick={() => change("en")}
+        aria-pressed={lang === "en"}
         className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition ${
           lang === "en" ? active : inactive
         }`}
@@ -56,6 +57,7 @@ export default function LanguageSwitch({
         type="button"
         disabled={disabled}
         onClick={() => change("st")}
+        aria-pressed={lang === "st"}
         className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition ${
           lang === "st" ? active : inactive
         }`}

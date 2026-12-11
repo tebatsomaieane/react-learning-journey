@@ -13,6 +13,8 @@ export async function PATCH(request: Request) {
     const input = await readJson(request, languageSchema);
     await updateLanguage(user.id, input.language);
     cookies().set(LANG_COOKIE, input.language, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 365,

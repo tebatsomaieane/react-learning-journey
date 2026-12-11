@@ -11,6 +11,8 @@ export const en = {
   "nav.business": "My Business",
   "nav.settings": "Settings",
   "nav.logout": "Log out",
+  "nav.menu": "Menu",
+  "nav.primary": "Main navigation",
 
   "common.save": "Save",
   "common.saving": "Saving...",
@@ -47,6 +49,7 @@ export const en = {
   "common.none": "None",
   "common.confirmDelete": "Confirm delete",
   "common.new": "New",
+  "common.close": "Close",
 
   "auth.loginTitle": "Sign in to Meralo",
   "auth.loginSubtitle": "Sign in to prepare and send quotations.",
@@ -217,6 +220,8 @@ export const en = {
   "validation.minPassword": "Password must be at least 8 characters.",
   "validation.invalidDates": "Valid until must be on or after the quotation date.",
   "validation.itemsRequired": "Add at least one item.",
+  "notFound.title": "Page not found",
+  "notFound.hint": "The page you are looking for does not exist or has moved.",
   "error.generic": "Something went wrong. Please try again.",
   "error.network": "Could not connect. Please try again.",
 } as const;
@@ -234,6 +239,8 @@ export const st: Record<TranslationKey, string> = {
   "nav.business": "Khoebo ea ka",
   "nav.settings": "Litlhophiso",
   "nav.logout": "Tsoa",
+  "nav.menu": "Menu",
+  "nav.primary": "Tsamaiso e kholo",
 
   "common.save": "Boloka",
   "common.saving": "Ea boloka...",
@@ -270,6 +277,7 @@ export const st: Record<TranslationKey, string> = {
   "common.none": "Ha ho",
   "common.confirmDelete": "Netefatsa ho tlosa",
   "common.new": "E ncha",
+  "common.close": "Koala",
 
   "auth.loginTitle": "Kena ho Meralo",
   "auth.loginSubtitle": "Kena ho hlophisa le ho romela litheko.",
@@ -440,6 +448,8 @@ export const st: Record<TranslationKey, string> = {
   "validation.minPassword": "Phasewete e lokela ho ba le litlhaku tse 8 kapa ho feta.",
   "validation.invalidDates": "Letsatsi la ho sebetsa e lokela ho ba ka mor'a letsatsi la theko.",
   "validation.itemsRequired": "Kenya ntho e le 'ngoe bonyane.",
+  "notFound.title": "Leqephe ha lea fumaneha",
+  "notFound.hint": "Leqephe leo u le batlang ha le eo kapa le falletse.",
   "error.generic": "Ho na le phoso. Leka hape.",
   "error.network": "Ha ua ka ua hokela. Leka hape.",
 };

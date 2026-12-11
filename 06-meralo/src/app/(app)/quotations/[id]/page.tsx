@@ -130,10 +130,10 @@ export default async function QuotationDetailPage({ params }: { params: { id: st
             <table className="w-full min-w-[520px] text-sm">
               <thead className="bg-slate-950 text-left text-[11px] uppercase tracking-wide text-slate-300">
                 <tr>
-                  <th className="rounded-l-md px-3 py-2 font-semibold">{dict["pdf.description"]}</th>
-                  <th className="px-3 py-2 text-right font-semibold">{dict["pdf.qty"]}</th>
-                  <th className="px-3 py-2 text-right font-semibold">{dict["pdf.unitPrice"]}</th>
-                  <th className="rounded-r-md px-3 py-2 text-right font-semibold">{dict["pdf.amount"]}</th>
+                  <th scope="col" className="rounded-l-md px-3 py-2 font-semibold">{dict["pdf.description"]}</th>
+                  <th scope="col" className="px-3 py-2 text-right font-semibold">{dict["pdf.qty"]}</th>
+                  <th scope="col" className="px-3 py-2 text-right font-semibold">{dict["pdf.unitPrice"]}</th>
+                  <th scope="col" className="rounded-r-md px-3 py-2 text-right font-semibold">{dict["pdf.amount"]}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

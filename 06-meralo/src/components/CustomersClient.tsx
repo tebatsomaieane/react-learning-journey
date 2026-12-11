@@ -169,7 +169,9 @@ export default function CustomersClient({
       </div>
 
       {error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
       ) : null}
 
       {open ? (
@@ -196,6 +198,8 @@ export default function CustomersClient({
               </label>
               <input
                 id="customer-phone"
+                type="tel"
+                autoComplete="tel"
                 className="input"
                 required
                 placeholder="+266 5xxx xxxx"
@@ -243,8 +247,10 @@ export default function CustomersClient({
       <div className="card overflow-hidden">
         <div className="border-b border-slate-100 p-4">
           <input
+            type="search"
             className="input sm:max-w-xs"
             placeholder={dict["customers.searchPlaceholder"]}
+            aria-label={dict["customers.searchPlaceholder"]}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
@@ -260,12 +266,12 @@ export default function CustomersClient({
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-400">
                 <tr>
-                  <th className="px-5 py-2.5 font-semibold">{dict["customers.name"]}</th>
-                  <th className="px-3 py-2.5 font-semibold">{dict["customers.phone"]}</th>
-                  <th className="px-3 py-2.5 font-semibold">{dict["customers.address"]}</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">{dict["customers.quoteCount"]}</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">{dict["customers.totalValue"]}</th>
-                  <th className="px-5 py-2.5" />
+                  <th scope="col" className="px-5 py-2.5 font-semibold">{dict["customers.name"]}</th>
+                  <th scope="col" className="px-3 py-2.5 font-semibold">{dict["customers.phone"]}</th>
+                  <th scope="col" className="px-3 py-2.5 font-semibold">{dict["customers.address"]}</th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">{dict["customers.quoteCount"]}</th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">{dict["customers.totalValue"]}</th>
+                  <th scope="col" className="px-5 py-2.5"><span className="sr-only">{dict["common.actions"]}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

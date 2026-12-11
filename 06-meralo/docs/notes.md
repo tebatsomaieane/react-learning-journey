@@ -185,7 +185,8 @@ Vitest covers what is cheap to get wrong:
 - rounding, line totals and discount clamping;
 - expiry derivation and date arithmetic;
 - Lesotho number normalisation and share messages;
-- Zod schemas, including the date order and the discount default;
+- Zod schemas, including real calendar dates, date order, and the discount default;
+- safe post-login redirects and dictionary key parity;
 - PDF output (`%PDF` signature, both languages, multi-page items with a discount).
 
 The test suite does not touch MySQL. That keeps it fast and deterministic; the

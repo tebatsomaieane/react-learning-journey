@@ -62,6 +62,7 @@ export default async function QuotationsPage({
               <Link
                 key={filter}
                 href={href(filter)}
+                aria-current={active ? "page" : undefined}
                 className={`chip border ${
                   active
                     ? "border-slate-900 bg-slate-900 text-white"
@@ -78,9 +79,11 @@ export default async function QuotationsPage({
           {status !== "all" ? <input type="hidden" name="status" value={status} /> : null}
           <input
             name="q"
+            type="search"
             defaultValue={q}
             className="input w-full sm:w-64"
             placeholder={dict["quotes.searchPlaceholder"]}
+            aria-label={dict["quotes.searchPlaceholder"]}
           />
           <button type="submit" className="btn btn-secondary">
             {dict["common.search"]}
@@ -101,12 +104,12 @@ export default async function QuotationsPage({
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-400">
                 <tr>
-                  <th className="px-5 py-2.5 font-semibold">{dict["common.reference"]}</th>
-                  <th className="px-3 py-2.5 font-semibold">{dict["common.customer"]}</th>
-                  <th className="px-3 py-2.5 font-semibold">{dict["common.date"]}</th>
-                  <th className="px-3 py-2.5 font-semibold">{dict["common.status"]}</th>
-                  <th className="px-3 py-2.5 text-right font-semibold">{dict["common.total"]}</th>
-                  <th className="px-5 py-2.5" />
+                  <th scope="col" className="px-5 py-2.5 font-semibold">{dict["common.reference"]}</th>
+                  <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.customer"]}</th>
+                  <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.date"]}</th>
+                  <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.status"]}</th>
+                  <th scope="col" className="px-3 py-2.5 text-right font-semibold">{dict["common.total"]}</th>
+                  <th scope="col" className="px-5 py-2.5"><span className="sr-only">{dict["common.actions"]}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

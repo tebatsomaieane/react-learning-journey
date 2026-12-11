@@ -5,6 +5,8 @@ import { hashPassword, verifyPassword } from "@/lib/auth";
 import type { Lang } from "@/lib/types";
 import type { LoginInput, RegisterInput } from "@/lib/validation";
 
+const DUMMY_PASSWORD_HASH = "$2a$10$36QC6qMaahd20rlUYSyNmeFlFzFOSsWMKgVjzODFPzop1ngL3sLfC";
+
 interface UserRow extends RowDataPacket {
   id: number;
   name: string;
@@ -57,7 +59,7 @@ export async function login(input: LoginInput): Promise<number> {
   );
 
   const user = rows[0];
-  const valid = user ? await verifyPassword(input.password, user.password_hash) : false;
+  const valid = await verifyPassword(input.password, user?.password_hash ?? DUMMY_PASSWORD_HASH);
   if (!user || !valid) {
     throw new ApiError(401, "Email or password is incorrect.");
   }

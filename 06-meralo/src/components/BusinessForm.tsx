@@ -84,6 +84,8 @@ export default function BusinessForm({ lang, initial }: { lang: Lang; initial: B
           </label>
           <input
             id="business-phone"
+            type="tel"
+            autoComplete="tel"
             className="input"
             required
             placeholder="+266 5xxx xxxx"
@@ -122,10 +124,11 @@ export default function BusinessForm({ lang, initial }: { lang: Lang; initial: B
           {dict["business.logoUrl"]}{" "}
           <span className="font-normal normal-case text-slate-400">({dict["common.optional"]})</span>
         </label>
-        <input
-          id="business-logo"
-          className="input"
-          placeholder="https://..."
+          <input
+            id="business-logo"
+            type="url"
+            className="input"
+            placeholder="https://..."
           value={form.logoUrl}
           onChange={(event) => update("logoUrl", event.target.value)}
         />
@@ -133,10 +136,12 @@ export default function BusinessForm({ lang, initial }: { lang: Lang; initial: B
       </div>
 
       {error ? (
-        <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
       ) : null}
       {saved ? (
-        <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p role="status" className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
           {dict["business.saved"]}
         </p>
       ) : null}

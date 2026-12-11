@@ -260,6 +260,8 @@ export default function QuotationForm({
                 </label>
                 <input
                   id="customerPhone"
+                  type="tel"
+                  autoComplete="tel"
                   className="input"
                   required
                   placeholder="+266 5xxx xxxx"
@@ -316,7 +318,7 @@ export default function QuotationForm({
                 <span />
               </div>
 
-              {items.map((item) => {
+              {items.map((item, index) => {
                 const amount = round2((Number(item.quantity) || 0) * (Number(item.unitPrice) || 0));
                 return (
                   <div
@@ -327,6 +329,7 @@ export default function QuotationForm({
                       <input
                         className="input"
                         placeholder={dict["quote.itemDescriptionPlaceholder"]}
+                        aria-label={`${dict["common.description"]} ${index + 1}`}
                         value={item.description}
                         onChange={(event) => updateItem(item.key, "description", event.target.value)}
                       />
@@ -334,9 +337,10 @@ export default function QuotationForm({
                     <input
                       className="input"
                       type="number"
-                      min="0"
+                      min="0.01"
                       step="0.01"
                       inputMode="decimal"
+                      aria-label={`${dict["common.quantity"]} ${index + 1}`}
                       value={item.quantity}
                       onChange={(event) => updateItem(item.key, "quantity", event.target.value)}
                     />
@@ -347,6 +351,7 @@ export default function QuotationForm({
                       step="0.01"
                       inputMode="decimal"
                       placeholder="0.00"
+                      aria-label={`${dict["common.unitPrice"]} ${index + 1}`}
                       value={item.unitPrice}
                       onChange={(event) => updateItem(item.key, "unitPrice", event.target.value)}
                     />
@@ -471,15 +476,18 @@ export default function QuotationForm({
                 min="0"
                 step="0.01"
                 inputMode="decimal"
+                aria-describedby="discount-hint"
                 className="input"
                 value={discount}
                 onChange={(event) => setDiscount(event.target.value)}
               />
-              <p className="mt-1 text-[11px] text-slate-400">{dict["quote.discountHint"]}</p>
+              <p id="discount-hint" className="mt-1 text-[11px] text-slate-400">
+                {dict["quote.discountHint"]}
+              </p>
             </div>
 
             {error ? (
-              <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
                 {error}
               </p>
             ) : null}

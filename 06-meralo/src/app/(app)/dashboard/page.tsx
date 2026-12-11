@@ -69,12 +69,12 @@ export default async function DashboardPage() {
               <table className="w-full min-w-[640px] text-sm">
                 <thead className="bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-400">
                   <tr>
-                    <th className="px-5 py-2.5 font-semibold">{dict["common.reference"]}</th>
-                    <th className="px-3 py-2.5 font-semibold">{dict["common.customer"]}</th>
-                    <th className="px-3 py-2.5 font-semibold">{dict["common.date"]}</th>
-                    <th className="px-3 py-2.5 font-semibold">{dict["common.status"]}</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">{dict["common.total"]}</th>
-                    <th className="px-5 py-2.5" />
+                    <th scope="col" className="px-5 py-2.5 font-semibold">{dict["common.reference"]}</th>
+                    <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.customer"]}</th>
+                    <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.date"]}</th>
+                    <th scope="col" className="px-3 py-2.5 font-semibold">{dict["common.status"]}</th>
+                    <th scope="col" className="px-3 py-2.5 text-right font-semibold">{dict["common.total"]}</th>
+                    <th scope="col" className="px-5 py-2.5"><span className="sr-only">{dict["common.actions"]}</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">

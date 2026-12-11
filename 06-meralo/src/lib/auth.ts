@@ -4,18 +4,14 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import type { RowDataPacket } from "mysql2";
 import { getPool } from "./db";
+import {
+  getSessionSecret,
+  JWT_AUDIENCE,
+  JWT_ISSUER,
+  SESSION_COOKIE,
+  SESSION_SECONDS,
+} from "./session";
 import type { Lang, SessionUser } from "./types";
-
-const SESSION_COOKIE = "meralo_session";
-const SESSION_SECONDS = 60 * 60 * 24 * 7;
-
-function getSecret(): Uint8Array {
-  const secret = process.env.JWT_SECRET;
-  if (!secret && process.env.NODE_ENV === "production") {
-    throw new Error("JWT_SECRET is required in production.");
-  }
-  return new TextEncoder().encode(secret ?? "meralo-development-secret-change-me");
-}
 
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 10);
@@ -28,9 +24,11 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 export async function createSession(userId: number): Promise<void> {
   const token = await new SignJWT({ uid: userId })
     .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(getSecret());
+    .sign(getSessionSecret());
 
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -42,15 +40,26 @@ export async function createSession(userId: number): Promise<void> {
 }
 
 export function destroySession(): void {
-  cookies().delete(SESSION_COOKIE);
+  cookies().set(SESSION_COOKIE, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 export async function getSessionUserId(): Promise<number | null> {
   const token = cookies().get(SESSION_COOKIE)?.value;
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, getSecret());
-    return typeof payload.uid === "number" ? payload.uid : null;
+    const { payload } = await jwtVerify(token, getSessionSecret(), {
+      issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE,
+    });
+    return typeof payload.uid === "number" && Number.isInteger(payload.uid) && payload.uid > 0
+      ? payload.uid
+      : null;
   } catch {
     return null;
   }

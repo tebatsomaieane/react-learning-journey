@@ -44,7 +44,9 @@ database and the `meralo` app user. The running app always uses the app user.
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint (`next lint`) |
+| `npm run typecheck` | Run `tsc --noEmit` |
 | `npm test` | Run the Vitest unit suite |
+| `npm run check` | Lint, typecheck, and test in one pass |
 | `npm run db:setup` | Create DB/user, apply `sql/schema.sql` |
 | `npm run db:seed` | Insert idempotent demo data |
 
@@ -52,7 +54,7 @@ database and the `meralo` app user. The running app always uses the app user.
 
 | Variable | Purpose |
 | --- | --- |
-| `JWT_SECRET` | HS256 signing key for session cookies. Required in production. |
+| `JWT_SECRET` | HS256 signing key for session cookies. Required in production; at least 32 characters. |
 | `DB_HOST`, `DB_PORT` | MySQL address (default `127.0.0.1:3306`) |
 | `DB_USER`, `DB_PASSWORD`, `DB_NAME` | App database user and schema |
 | `DB_ADMIN_USER`, `DB_ADMIN_PASSWORD` | Used only by `db:setup` |
@@ -228,20 +230,21 @@ is still required and is used to create or update the customer record.
 npm test
 ```
 
-29 Vitest tests cover the pure logic and the PDF builder:
+35 Vitest tests cover the pure logic, the PDF builder, and the guards:
 
 | Area | What is tested |
 | --- | --- |
 | Money | rounding, line totals, subtotal/discount clamping, Maloti formatting |
 | Status | date helpers, expiry on/after the validity date, terminal statuses |
 | WhatsApp | Lesotho number normalisation, English/Sesotho messages, `wa.me` URLs |
-| Validation | registration, login, quotation dates, items, discount default |
+| Validation | registration, login, real calendar dates, items, discount default |
+| Safety | dictionary key parity, non-empty copy, safe post-login redirects |
 | PDF | valid `%PDF` output in both languages, discounts, multi-page tables |
 
-`npx tsc --noEmit`, `npm run lint` and `npm run build` also pass. The
-database-backed flow was smoke-tested against MySQL 8: login, quotation
-list/detail, create with a discount (M650 - M50 = M600), duplicate, status
-update, language switch, cleanup, and PDF download in both languages.
+`npm run check` runs ESLint, `tsc --noEmit`, and the unit suite; `npm run build`
+also passes. The database-backed flow was smoke-tested against MySQL 8: login,
+quotation list/detail, create with a discount (M650 - M50 = M600), duplicate,
+status update, language switch, cleanup, and PDF download in both languages.
 
 ### Bilingual note
 

@@ -6,6 +6,16 @@ export const statusSchema = z.enum(["draft", "sent", "accepted", "rejected", "ex
 const optionalEmail = z.string().trim().email("Enter a valid email address.").max(190).optional().or(z.literal(""));
 const optionalText = (max: number) => z.string().trim().max(max).optional().or(z.literal(""));
 
+export function isIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function isoDate(message: string) {
+  return z.string().refine(isIsoDate, message);
+}
+
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Enter your name.").max(120),
   businessName: z.string().trim().min(2, "Enter your business name.").max(160),
@@ -48,8 +58,8 @@ export const quotationSchema = z
   .object({
     customerId: z.coerce.number().int().positive().optional().nullable(),
     customer: customerSchema,
-    issueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid quotation date."),
-    validUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid expiry date."),
+    issueDate: isoDate("Enter a valid quotation date."),
+    validUntil: isoDate("Enter a valid expiry date."),
     description: optionalText(5000),
     terms: optionalText(5000),
     discount: z.coerce.number().min(0, "Discount cannot be negative.").max(99999999).optional().default(0),

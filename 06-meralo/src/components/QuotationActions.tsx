@@ -97,10 +97,11 @@ export default function QuotationActions({ quotation, lang, shareUrl, shareMessa
     <div className="card p-5">
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <label htmlFor="quote-status" className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             {dict["quoteDetail.status"]}
-          </span>
+          </label>
           <select
+            id="quote-status"
             className="input w-auto py-1.5 text-xs"
             value={status}
             disabled={busy !== null}
@@ -150,10 +151,12 @@ export default function QuotationActions({ quotation, lang, shareUrl, shareMessa
       </div>
 
       {error ? (
-        <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
       ) : null}
       {notice ? (
-        <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+        <p role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
           {notice}
         </p>
       ) : null}

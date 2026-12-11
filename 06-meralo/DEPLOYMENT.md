@@ -23,7 +23,7 @@ Set these in the hosting panel or a `.env.local` file on the server:
 
 ```bash
 APP_URL=https://quotes.example.ls
-JWT_SECRET=<long random secret>
+JWT_SECRET=<at least 32 random characters>
 DB_HOST=<mysql host>
 DB_PORT=3306
 DB_USER=meralo
@@ -37,8 +37,8 @@ Generate a secret:
 openssl rand -base64 48
 ```
 
-`JWT_SECRET` must be set when `NODE_ENV=production`; the app refuses to sign
-sessions with the development fallback. Cookies are marked `secure` in
+`JWT_SECRET` must be at least 32 characters when `NODE_ENV=production`; the app
+refuses to sign or verify sessions without it. Cookies are marked `secure` in
 production, so the site must be served over HTTPS.
 
 Do **not** ship `DB_ADMIN_USER` / `DB_ADMIN_PASSWORD` to the running app. They
@@ -97,9 +97,7 @@ so TypeScript, ESLint and route data are checked.
 A quick pre-deploy checklist:
 
 ```bash
-npm test
-npx tsc --noEmit
-npm run lint
+npm run check
 npm run build
 ```
 
@@ -137,8 +135,14 @@ the request being seen as HTTPS.
   The admin account is for provisioning only.
 - **Backups:** schedule `mysqldump` or use the managed MySQL backup feature.
   Quotations and customer records are the business's history.
-- **Sessions:** JWTs are stateless for 7 days. Rotating `JWT_SECRET` signs
-  everyone out; there is no server-side session table.
+- **Sessions:** JWTs are stateless for 7 days and verified with the `meralo`
+  issuer and `meralo-app` audience. `JWT_SECRET` must be at least 32 characters;
+  rotating it signs everyone out. There is no server-side session table.
+- **Headers and indexing:** responses set CSP, HSTS, `X-Content-Type-Options`,
+  `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, and `Permissions-Policy`.
+  The app also sends `noindex` and `robots.txt` disallows all crawlers.
+- **Request limits:** JSON API bodies are capped at 1 MB. Keep the proxy's own
+  body limit at or below that value.
 - **Rate limiting:** login is protected by bcrypt and generic errors, but there is
   no rate limiter in the app. Add one at the proxy or platform layer.
 - **MySQL authentication:** `allowPublicKeyRetrieval` is enabled only for

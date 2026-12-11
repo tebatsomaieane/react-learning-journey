@@ -80,6 +80,7 @@ export default function RegisterForm({ lang }: { lang: Lang }) {
           </label>
           <input
             id="phone"
+            type="tel"
             className="input"
             required
             autoComplete="tel"
@@ -121,7 +122,9 @@ export default function RegisterForm({ lang }: { lang: Lang }) {
       </div>
 
       {error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
       ) : null}
 
       <button type="submit" className="btn btn-primary w-full" disabled={loading}>

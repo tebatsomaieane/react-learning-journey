@@ -21,10 +21,27 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
+const MAX_BODY_BYTES = 1_000_000;
+
 export async function readJson<T>(request: Request, schema: ZodType<T>): Promise<T> {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    throw new ApiError(413, "The request is too large.");
+  }
+
+  let raw: string;
+  try {
+    raw = await request.text();
+  } catch {
+    throw new ApiError(400, "The request body could not be read.");
+  }
+  if (raw.length > MAX_BODY_BYTES) {
+    throw new ApiError(413, "The request is too large.");
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     throw new ApiError(400, "The request body is not valid JSON.");
   }

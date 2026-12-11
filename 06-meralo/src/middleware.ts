@@ -1,23 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import {
+  getSessionSecret,
+  JWT_AUDIENCE,
+  JWT_ISSUER,
+  SESSION_COOKIE,
+} from "./lib/session";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/quotations", "/customers", "/business", "/settings"];
 const AUTH_PAGES = ["/login", "/register"];
 
-function getSecret(): Uint8Array {
-  return new TextEncoder().encode(
-    process.env.JWT_SECRET ?? "meralo-development-secret-change-me"
-  );
-}
-
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get("meralo_session")?.value;
+  const token = request.cookies.get(SESSION_COOKIE)?.value;
 
   let authed = false;
   if (token) {
     try {
-      await jwtVerify(token, getSecret());
+      await jwtVerify(token, getSessionSecret(), {
+        issuer: JWT_ISSUER,
+        audience: JWT_AUDIENCE,
+      });
       authed = true;
     } catch {
       authed = false;

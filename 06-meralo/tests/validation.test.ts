@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loginSchema, quotationSchema, registerSchema } from "@/lib/validation";
+import { isIsoDate, loginSchema, quotationSchema, registerSchema } from "@/lib/validation";
 
 const validQuotation = {
   customerId: null,
@@ -69,6 +69,26 @@ describe("quotationSchema", () => {
       validUntil: "2026-12-01",
     });
     expect(result.success).toBe(false);
+  });
+
+  it("rejects impossible calendar dates", () => {
+    expect(isIsoDate("2026-02-30")).toBe(false);
+    expect(isIsoDate("2026-04-31")).toBe(false);
+    expect(isIsoDate("2026-13-01")).toBe(false);
+    expect(
+      quotationSchema.safeParse({ ...validQuotation, issueDate: "2026-02-30" }).success
+    ).toBe(false);
+  });
+
+  it("accepts a real leap day", () => {
+    expect(isIsoDate("2028-02-29")).toBe(true);
+    expect(
+      quotationSchema.safeParse({
+        ...validQuotation,
+        issueDate: "2028-02-29",
+        validUntil: "2028-03-15",
+      }).success
+    ).toBe(true);
   });
 
   it("rejects negative prices and zero quantities", () => {
