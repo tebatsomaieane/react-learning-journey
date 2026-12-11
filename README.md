@@ -1,16 +1,17 @@
 ﻿# React Learning Journey
 
-A structured, hands-on **React and full-stack portfolio**. Five self-contained
+A structured, hands-on **React and full-stack portfolio**. Six self-contained
 stages take the work from React fundamentals to production-style APIs with
-Express - each stage ships runnable code, written notes, and projects that grow
-in difficulty.
+Express and a production-shaped Next.js product - each stage ships runnable
+code, written notes, and projects that grow in difficulty.
 
 The goal is not to collect tutorials. It is to be able to explain every concept,
 rebuild every project from scratch, and show a clear, honest progression from
 beginner to full-stack developer.
 
-**Stack:** React 19, Vite 8, React Router 7, Zustand 5, Node.js, Express 4,
-SQLite (`node:sqlite`), JWT, Zod, Vitest, plain CSS, Oxlint.
+**Stack:** React 19, Vite 8, React Router 7, Zustand 5, Next.js 14, TypeScript,
+Tailwind CSS, Node.js, Express 4, SQLite (`node:sqlite`), MySQL (`mysql2`), JWT,
+Zod, PDFKit, Vitest, plain CSS, Oxlint.
 
 ---
 
@@ -23,6 +24,7 @@ SQLite (`node:sqlite`), JWT, Zod, Vitest, plain CSS, Oxlint.
 | 3 | [`03-advanced-state`](./03-advanced-state/) | 12 | Context + `useReducer` and Zustand | Built |
 | 4 | [`04-fullstack-projects`](./04-fullstack-projects/) | 10 applied | React + Express CRUD with file persistence | Built |
 | 5 | [`05-express-and-apis`](./05-express-and-apis/) | 10, 14, 15 | Layered Express + SQLite API with JWT auth and tests | Built |
+| 6 | [`06-meralo`](./06-meralo/) | applied full-stack | Next.js + MySQL quotation system with auth, PDF, WhatsApp, EN/ST | Built |
 
 See [`ROADMAP.md`](./ROADMAP.md) for the full module-to-stage map, what each
 stage proves, and the design plan for the next stage.
@@ -51,6 +53,7 @@ stage proves, and the design plan for the next stage.
 | 3. Advanced state | Context API, `useReducer` with named actions, derived totals, Zustand store with selectors, when to choose each tool |
 | 4. Full-Stack Basics | React client consuming a REST API, Express routes, server-side validation, JSON file persistence, Vite dev proxy, client/server separation |
 | 5. Express & APIs | Layered Express architecture, SQLite schema with foreign keys, JWT auth with hashed passwords, Zod validation, ownership rules, pagination, Vitest + Supertest tests |
+| 6. Meralo | Next.js App Router, TypeScript, Tailwind, MySQL schema/transactions, JWT cookies + middleware, Zod validation, server-side totals, PDFKit generation, WhatsApp share flow, EN/ST UI, Vitest |
 
 ---
 
@@ -106,6 +109,20 @@ npm test         # 21 Vitest + Supertest tests
 Stage 5 needs **Node.js 22.5+** because it uses the built-in `node:sqlite`
 driver. Each folder's README explains its scripts and structure in more detail.
 
+```bash
+# Stage 6 - Meralo quotation system (Next.js + MySQL + PDF + EN/ST)
+cd 06-meralo
+npm install
+cp .env.example .env.local   # set JWT_SECRET, DB_PASSWORD, DB_ADMIN_PASSWORD
+npm run db:setup             # create database/user + apply schema
+npm run db:seed              # optional demo account and quotations
+npm run dev                  # http://localhost:3000
+```
+
+Stage 6 needs **Node.js 20+** and a running **MySQL 8** server. Demo login:
+`demo@meralo.ls` / `demo1234`. `npm test` runs 29 unit tests; `npm run build`
+produces the production server build without needing the API running.
+
 ---
 
 ## How the learning method works
@@ -143,9 +160,11 @@ The rule for the whole repo: *if you cannot explain it, you do not know it yet.*
 
 ## Status and honesty
 
-Stages 1-5 are built and runnable. Stage 5 ships a tested Task Manager API; the
-remaining work there is PostgreSQL, deployment/CI, and a React client, all
-described in [`ROADMAP.md`](./ROADMAP.md).
+Stages 1-6 are built and runnable. Stage 5 ships a tested Task Manager API; the
+remaining work there is PostgreSQL, deployment/CI, and a React client. Stage 6
+ships Meralo, a Next.js + MySQL quotation system with custom auth, server-side
+totals, PDFs, WhatsApp sharing and an English/Sesotho interface. Its Sesotho copy
+still needs a native-speaker review, called out in the folder README.
 
-Not included yet: TypeScript, a production database, and deployment. Those are
-planned and called out in the roadmap rather than hidden.
+Not included yet: a live hosted deployment and CI. The Stage 6 setup and
+deployment paths are documented; no production environment is committed here.

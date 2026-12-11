@@ -17,6 +17,7 @@ comes next**. Each stage maps to course modules and ships its own runnable folde
 | 3 | `03-advanced-state` | 12 | Context, `useReducer`, Zustand | 2 focused demos | Built |
 | 4 | `04-fullstack-projects` | 10 applied | React + Express, REST, validation, JSON persistence | Client/server app | Built |
 | 5 | `05-express-and-apis` | 10, 14, 15 | Express, SQLite, JWT, validation, tests | Task Manager REST API | Built |
+| 6 | `06-meralo` | applied | Next.js, TypeScript, MySQL, auth, PDF, WhatsApp, EN/ST | Quotation system | Built |
 
 ---
 
@@ -146,6 +147,44 @@ business logic to database, with an automated test suite.
 
 **What it proves:** designing and shipping a real API, not just CRUD routes -
 separation of concerns, security, testing, and sound data modelling.
+
+---
+
+## Stage 6 - Meralo (Built)
+
+**Folder:** [`06-meralo`](./06-meralo/) · **Applied full-stack**
+
+A quotation system for small businesses in Lesotho: sign in, manage a business
+profile and customers, build a quotation with line items and a discount,
+download a professional PDF, and share it on WhatsApp. Prices are in Maloti and
+the interface and PDFs work in English or Sesotho.
+
+**What is shipped**
+
+- Next.js 14 App Router with TypeScript and Tailwind; route groups for the auth
+  shell and the signed-in app shell.
+- MySQL 8 schema (users, businesses, customers, quotations, items) with foreign
+  keys, indexes, and transactional `QT-0001` reference allocation.
+- Custom auth: bcrypt passwords, 7-day HS256 JWT in an httpOnly cookie, edge
+  middleware, and every query scoped to the signed-in business.
+- Server-owned totals (`DECIMAL(12,2)`), Zod validation at the boundary, derived
+  expiry, and create/edit/duplicate/delete flows.
+- PDFKit A4 documents in English or Sesotho, plus WhatsApp `wa.me` share text and
+  a Maloti-aware interface.
+- Dashboard, searchable and filterable quotation list, customer directory,
+  business profile, and language settings.
+- 29 Vitest tests; lint and production build pass; the database-backed flow was
+  smoke-tested locally against MySQL.
+
+**Remaining**
+
+- Native-speaker review of the Sesotho copy.
+- A hosted MySQL instance and CI/deployment; optional logo uploads and public
+  expiring share links.
+
+**What it proves:** carrying the earlier patterns into a real product slice -
+multi-tenant data, auth, SQL transactions, server-side validation, PDF
+generation, bilingual UI, and honest scope.
 
 ---
 
