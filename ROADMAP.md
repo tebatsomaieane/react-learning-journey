@@ -19,11 +19,14 @@ comes next**. Each stage maps to course modules and ships its own runnable folde
 | 5 | `05-express-and-apis` | 10, 14, 15 | Express, SQLite, JWT, validation, tests | Task Manager REST API | Built |
 | 6 | `06-meralo` | applied | Next.js, TypeScript, MySQL, auth, PDF, WhatsApp, EN/ST | Quotation system | Built |
 
+Projects are grouped by application type: `web/frontend`, `web/fullstack`,
+`backend`, and `mobile`. See the [repository layout](./README.md#repository-layout).
+
 ---
 
 ## Stage 1 - React Foundations (Built)
 
-**Folder:** [`01-react-foundations`](./01-react-foundations/) · **Modules 1-9**
+**Folder:** [`web/frontend/01-react-foundations`](./web/frontend/01-react-foundations/) · **Modules 1-9**
 
 - Components, JSX rules, props and one-way data flow, events, `useState`,
   conditional rendering and keys, controlled forms and validation, hooks.
@@ -45,7 +48,7 @@ updates, derived state, controlled inputs, custom hooks.
 
 ## Stage 2 - Routing & APIs (Built)
 
-**Folder:** [`02-routing-and-apis`](./02-routing-and-apis/) · **Modules 10-11**
+**Folder:** [`web/frontend/02-routing-and-apis`](./web/frontend/02-routing-and-apis/) · **Modules 10-11**
 
 - `BrowserRouter` with a layout route and nested pages.
 - Dynamic routes (`/users/:id`) read with `useParams`; navigation with
@@ -61,7 +64,7 @@ async data fetching - the core of any client-side app.
 
 ## Stage 3 - Advanced State (Built)
 
-**Folder:** [`03-advanced-state`](./03-advanced-state/) · **Module 12**
+**Folder:** [`web/frontend/03-advanced-state`](./web/frontend/03-advanced-state/) · **Module 12**
 
 - **Context + `useReducer`:** a cart with named actions (`add`, `remove`, `clear`)
   and a derived total, shared without prop drilling.
@@ -75,7 +78,7 @@ keeping derived values out of state.
 
 ## Stage 4 - Full-Stack Basics (Built)
 
-**Folder:** [`04-fullstack-projects`](./04-fullstack-projects/) · **Module 10 applied**
+**Folder:** [`web/fullstack/04-fullstack-projects`](./web/fullstack/04-fullstack-projects/) · **Module 10 applied**
 
 - React client consuming a REST API: `GET`, `POST`, `DELETE` with loading and
   error handling.
@@ -90,7 +93,7 @@ validation on the server, and a clean local full-stack workflow.
 
 ## Stage 5 - Express & Production APIs (Built)
 
-**Folder:** [`05-express-and-apis`](./05-express-and-apis/) · **Modules 10, 14, 15**
+**Folder:** [`backend/05-express-and-apis`](./backend/05-express-and-apis/) · **Modules 10, 14, 15**
 
 Built as a layered **Task Manager API**: users own projects, projects contain
 tasks, and every request is validated, authorized, and tested. It uses
@@ -152,7 +155,7 @@ separation of concerns, security, testing, and sound data modelling.
 
 ## Stage 6 - Meralo (Built)
 
-**Folder:** [`06-meralo`](./06-meralo/) · **Applied full-stack**
+**Folder:** [`web/fullstack/06-meralo`](./web/fullstack/06-meralo/) · **Applied full-stack**
 
 A quotation system for small businesses in Lesotho: sign in, manage a business
 profile and customers, build a quotation with line items and a discount,

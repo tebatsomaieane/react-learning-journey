@@ -1,0 +1,26 @@
+﻿# Web
+
+Browser-based applications, split by whether they are client-only or ship their
+own server/database.
+
+## Frontend (`frontend/`)
+
+Client-only apps - they run in the browser and call external APIs rather than
+owning a server.
+
+- `01-react-foundations` - React fundamentals, hooks, and three beginner projects
+- `02-routing-and-apis` - React Router, protected routes, real API fetching
+- `03-advanced-state` - Context + `useReducer` and Zustand
+
+## Full-stack (`fullstack/`)
+
+Apps that own both a UI and a server/database.
+
+- `04-fullstack-projects` - React client + Express API (JSON persistence)
+- `06-meralo` - Next.js + MySQL quotation system (EN/ST)
+
+Each project is self-contained: `cd` into it, `npm install`, then `npm run dev`.
+See [`frontend/README.md`](./frontend/README.md) and
+[`fullstack/README.md`](./fullstack/README.md) for details.
+
+Back to the [repository overview](../README.md).

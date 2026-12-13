@@ -1,9 +1,9 @@
-﻿# React Learning Journey
+﻿# Full-Stack Learning Journey
 
-A structured, hands-on **React and full-stack portfolio**. Six self-contained
-stages take the work from React fundamentals to production-style APIs with
-Express and a production-shaped Next.js product - each stage ships runnable
-code, written notes, and projects that grow in difficulty.
+A structured, hands-on **full-stack portfolio**. Six self-contained projects take
+the work from React fundamentals to production-style APIs with Express and a
+production-shaped Next.js product - each project ships runnable code, written
+notes, and work that grows in difficulty.
 
 The goal is not to collect tutorials. It is to be able to explain every concept,
 rebuild every project from scratch, and show a clear, honest progression from
@@ -17,17 +17,43 @@ Zod, PDFKit, Vitest, plain CSS, Oxlint.
 
 ## Stages at a glance
 
-| Stage | Folder | Course modules | Focus | Status |
-| --- | --- | --- | --- | --- |
-| 1 | [`01-react-foundations`](./01-react-foundations/) | 1-9 | React core, hooks, and three beginner projects | Built |
-| 2 | [`02-routing-and-apis`](./02-routing-and-apis/) | 10-11 | React Router, protected routes, real API fetching | Built |
-| 3 | [`03-advanced-state`](./03-advanced-state/) | 12 | Context + `useReducer` and Zustand | Built |
-| 4 | [`04-fullstack-projects`](./04-fullstack-projects/) | 10 applied | React + Express CRUD with file persistence | Built |
-| 5 | [`05-express-and-apis`](./05-express-and-apis/) | 10, 14, 15 | Layered Express + SQLite API with JWT auth and tests | Built |
-| 6 | [`06-meralo`](./06-meralo/) | applied full-stack | Next.js + MySQL quotation system with auth, PDF, WhatsApp, EN/ST | Built |
+| Stage | Project | Type | Course modules | Focus | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [`01-react-foundations`](./web/frontend/01-react-foundations/) | Frontend | 1-9 | React core, hooks, and three beginner projects | Built |
+| 2 | [`02-routing-and-apis`](./web/frontend/02-routing-and-apis/) | Frontend | 10-11 | React Router, protected routes, real API fetching | Built |
+| 3 | [`03-advanced-state`](./web/frontend/03-advanced-state/) | Frontend | 12 | Context + `useReducer` and Zustand | Built |
+| 4 | [`04-fullstack-projects`](./web/fullstack/04-fullstack-projects/) | Full-stack | 10 applied | React + Express CRUD with file persistence | Built |
+| 5 | [`05-express-and-apis`](./backend/05-express-and-apis/) | Backend | 10, 14, 15 | Layered Express + SQLite API with JWT auth and tests | Built |
+| 6 | [`06-meralo`](./web/fullstack/06-meralo/) | Full-stack | applied full-stack | Next.js + MySQL quotation system with auth, PDF, WhatsApp, EN/ST | Built |
 
 See [`ROADMAP.md`](./ROADMAP.md) for the full module-to-stage map, what each
 stage proves, and the design plan for the next stage.
+
+---
+
+## Repository layout
+
+Projects are grouped by **application type**, then by whether they are
+frontend-only or full-stack.
+
+```text
+.
+├── web/                         browser-based applications
+│   ├── frontend/                client-only apps (no server of their own)
+│   │   ├── 01-react-foundations/
+│   │   ├── 02-routing-and-apis/
+│   │   └── 03-advanced-state/
+│   └── fullstack/               apps that ship their own server/database
+│       ├── 04-fullstack-projects/   React client + Express API
+│       └── 06-meralo/               Next.js + MySQL quotation system
+├── backend/                     server/API projects (consumed by a client)
+│   └── 05-express-and-apis/         Express + SQLite task manager API
+└── mobile/                      planned mobile projects
+```
+
+A project belongs in `web/frontend` when it runs entirely in the browser,
+`web/fullstack` when it owns both a UI and a server/database, and `backend` when
+it is a standalone API. Stage numbers preserve learning order across the groups.
 
 ---
 
@@ -63,21 +89,21 @@ Each folder is independent. `cd` into it, install, and run.
 
 ```bash
 # Stage 1 - React foundations (lessons + 3 projects)
-cd 01-react-foundations
+cd web/frontend/01-react-foundations
 npm install
 npm run dev
 ```
 
 ```bash
 # Stage 2 - Routing & APIs
-cd 02-routing-and-apis
+cd web/frontend/02-routing-and-apis
 npm install
 npm run dev
 ```
 
 ```bash
 # Stage 3 - Advanced state
-cd 03-advanced-state
+cd web/frontend/03-advanced-state
 npm install
 npm run dev
 ```
@@ -85,12 +111,12 @@ npm run dev
 ```bash
 # Stage 4 - Full-stack (two terminals)
 # terminal 1: the Express API
-cd 04-fullstack-projects/server
+cd web/fullstack/04-fullstack-projects/server
 npm install
 npm run dev
 
 # terminal 2: the React client
-cd 04-fullstack-projects/client
+cd web/fullstack/04-fullstack-projects/client
 npm install
 npm run dev
 ```
@@ -100,7 +126,7 @@ proxies `/api` to the Express server on http://localhost:4000.
 
 ```bash
 # Stage 5 - Task Manager API (layered Express + SQLite + JWT + tests)
-cd 05-express-and-apis
+cd backend/05-express-and-apis
 npm install
 npm run dev      # API on http://localhost:4000
 npm test         # 21 Vitest + Supertest tests
@@ -111,7 +137,7 @@ driver. Each folder's README explains its scripts and structure in more detail.
 
 ```bash
 # Stage 6 - Meralo quotation system (Next.js + MySQL + PDF + EN/ST)
-cd 06-meralo
+cd web/fullstack/06-meralo
 npm install
 cp .env.example .env.local   # set JWT_SECRET, DB_PASSWORD, DB_ADMIN_PASSWORD
 npm run db:setup             # create database/user + apply schema
@@ -145,6 +171,8 @@ The rule for the whole repo: *if you cannot explain it, you do not know it yet.*
 
 ## Repository conventions
 
+- **Grouping:** top level is the application type (`web/`, `backend/`, `mobile/`);
+  web apps then split into `frontend/` and `fullstack/`.
 - **Folder naming:** `NN-topic` (for example `02-routing-and-apis`). Numbers show
   reading order; the topic is descriptive.
 - **Self-contained stages:** each folder owns its dependencies, scripts, docs,
@@ -168,3 +196,4 @@ still needs a native-speaker review, called out in the folder README.
 
 Not included yet: a live hosted deployment and CI. The Stage 6 setup and
 deployment paths are documented; no production environment is committed here.
+
