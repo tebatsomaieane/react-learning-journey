@@ -1,8 +1,8 @@
 ﻿# Full-Stack Learning Journey
 
-A structured, hands-on monorepo documenting my growth from React fundamentals to production-style full-stack applications. Each project is self-contained, runnable, and documented with the decisions behind it.
+A structured, hands-on monorepo documenting my growth from React fundamentals to production-style backend and full-stack applications. Each project is self-contained, runnable, and documented with the decisions behind it.
 
-The goal is not to collect tutorials. It is to understand every concept, rebuild each project from scratch, and show an honest progression in scope and quality.
+The goal is simple: understand every concept, rebuild each project from scratch, and show an honest progression in scope and engineering quality.
 
 ## At a Glance
 
@@ -15,7 +15,7 @@ The goal is not to collect tutorials. It is to understand every concept, rebuild
 | 5 | [05-express-and-apis](./backend/05-express-and-apis/) | Backend | Node.js, Express, SQLite, JWT, Zod, Vitest | Built |
 | 6 | [06-meralo](./web/fullstack/06-meralo/) | Full-stack | Next.js 14, TypeScript, MySQL, Tailwind, PDFKit | Built |
 
-See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and what each stage proves.
+See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
 ## Repository Structure
 
@@ -36,52 +36,83 @@ See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and what each stage p
 └── ROADMAP.md
 ```
 
-### Where a project goes
-
+**Placement rules**
 - `web/frontend/` — runs entirely in the browser; consumes external APIs.
 - `web/fullstack/` — owns both a UI and a server/database.
 - `backend/` — standalone API/service with no bundled UI.
 - `mobile/` — native/mobile clients.
 
-Stage numbers keep the learning order across these groups.
+Stage numbers preserve learning order across these groups.
 
 ## Projects
 
-### 1. React Foundations (`web/frontend/01-react-foundations`)
-**Purpose:** Learn the React mental model by building, not copying.  
-**Includes:** 9 interactive lessons, 3 mini-projects (TaskPocket, Weather Forecaster, Budget Tracker), hash routing, theme toggle, localStorage persistence.  
-**Demonstrates:** components/JSX, props, events, `useState`, lists/keys, controlled forms, `useEffect`/`useRef`/custom hooks, derived state, immutable updates.  
-**Run:** `cd web/frontend/01-react-foundations && npm install && npm run dev`
+### 1) React Foundations — `web/frontend/01-react-foundations`
+**Purpose:** Build a solid React mental model through hands-on lessons and small apps.  
+**What’s inside:** 9 interactive lessons + 3 mini-projects (TaskPocket, Weather Forecaster, Budget Tracker), hash routing, theme toggle, localStorage persistence.  
+**Demonstrates:** components/JSX, props, events, `useState`, lists/keys, controlled forms/validation, `useEffect`/`useRef`/custom hooks, derived state, immutable updates.  
+**Run:**
+```bash
+cd web/frontend/01-react-foundations
+npm install
+npm run dev
+```
 
-### 2. Routing & APIs (`web/frontend/02-routing-and-apis`)
-**Purpose:** Build a real SPA with navigation, guards, and remote data.  
-**Includes:** layout routes, dynamic user detail page, login stub, protected routes, 404.  
-**Demonstrates:** React Router, `useParams`/`useNavigate`/`NavLink`, route protection + return-to-page, fetch with loading/error/ready states, `AbortController` cleanup.  
-**Run:** `cd web/frontend/02-routing-and-apis && npm install && npm run dev`
+### 2) Routing & APIs — `web/frontend/02-routing-and-apis`
+**Purpose:** Build a real SPA with navigation, route guards, and remote data.  
+**What’s inside:** layout routes, dynamic user detail page, login stub, protected routes, 404 page.  
+**Demonstrates:** React Router (`BrowserRouter`, nested routes), `useParams`/`useNavigate`/`NavLink`, protected routes with return-to-page, fetch with loading/error/ready states, `AbortController` cleanup.  
+**Run:**
+```bash
+cd web/frontend/02-routing-and-apis
+npm install
+npm run dev
+```
 
-### 3. Advanced State (`web/frontend/03-advanced-state`)
+### 3) Advanced State — `web/frontend/03-advanced-state`
 **Purpose:** Compare two state-management approaches on the same kind of problem.  
-**Includes:** cart demo (Context + reducer) and todo demo (Zustand).  
-**Demonstrates:** named reducer actions, shared state without prop drilling, selector-based subscriptions, derived totals/counts, choosing the right tool.  
-**Run:** `cd web/frontend/03-advanced-state && npm install && npm run dev`
+**What’s inside:** cart demo (Context + `useReducer`) and todo demo (Zustand).  
+**Demonstrates:** named reducer actions, shared state without prop drilling, selector-based subscriptions, derived totals/counts, choosing the right tool for the job.  
+**Run:**
+```bash
+cd web/frontend/03-advanced-state
+npm install
+npm run dev
+```
 
-### 4. Full-Stack Basics (`web/fullstack/04-fullstack-projects`)
-**Purpose:** Connect a React UI to a real API you own.  
-**Includes:** notes client + Express server with JSON-file persistence.  
+### 4) Full-Stack Basics — `web/fullstack/04-fullstack-projects`
+**Purpose:** Connect a React UI to an API you own.  
+**What’s inside:** notes client + Express server with JSON-file persistence.  
 **Demonstrates:** REST verbs/status codes, client/server boundary, server-side validation, Vite dev proxy, loading/error handling.  
-**Run:** server: `cd web/fullstack/04-fullstack-projects/server && npm install && npm run dev` (port 4000); client: `cd web/fullstack/04-fullstack-projects/client && npm install && npm run dev`
+**Run (two terminals):**
+```bash
+# API (http://localhost:4000)
+cd web/fullstack/04-fullstack-projects/server
+npm install
+npm run dev
 
-### 5. Express & APIs (`backend/05-express-and-apis`)
-**Purpose:** Build a production-style API with real architecture and tests.  
-**Includes:** Task Manager API (users, projects, tasks) with JWT auth and 21 tests.  
-**Demonstrates:** layered architecture (routes/controllers/services/repositories), SQLite schema + foreign keys, bcrypt/JWT auth, Zod validation, ownership rules (404-not-403), pagination/filtering/sorting, Vitest + Supertest.  
-**Run:** `cd backend/05-express-and-apis && npm install && npm run dev` (requires Node 22.5+). Test: `npm test`.
+# Client (http://localhost:5173, proxies /api)
+cd web/fullstack/04-fullstack-projects/client
+npm install
+npm run dev
+```
 
-### 6. Meralo (`web/fullstack/06-meralo`)
+### 5) Express & APIs — `backend/05-express-and-apis`
+**Purpose:** Build a production-style REST API with real architecture and tests.  
+**What’s inside:** Task Manager API (users, projects, tasks) with JWT auth and automated tests.  
+**Demonstrates:** layered architecture (routes → controllers → services → repositories → db), SQLite schema/foreign keys, bcrypt/JWT auth, Zod validation, ownership rules (404-not-403), filtering/sorting/pagination, Vitest + Supertest.  
+**Run (Node.js 22.5+):**
+```bash
+cd backend/05-express-and-apis
+npm install
+npm run dev      # http://localhost:4000
+npm test
+```
+
+### 6) Meralo — `web/fullstack/06-meralo`
 **Purpose:** Ship a real product slice for small businesses in Lesotho.  
-**Includes:** quotation system with auth, customers, PDF export, WhatsApp sharing, English/Sesotho UI.  
-**Demonstrates:** Next.js App Router + TypeScript, MySQL schema/transactions, JWT cookie auth + middleware, Zod validation, server-owned totals, PDFKit generation, bilingual UI, Vitest.  
-**Run:** see [project README](./web/fullstack/06-meralo/README.md) (requires Node 20+ and MySQL 8).
+**What’s inside:** quotation system with auth, customers, PDF export, WhatsApp sharing, English/Sesotho UI.  
+**Demonstrates:** Next.js 14 App Router + TypeScript, MySQL schema/transactions, JWT cookie auth + middleware, Zod validation, server-owned totals, PDFKit generation, bilingual UI, Vitest.  
+**Run (Node.js 20+ and MySQL 8):** see the [project README](./web/fullstack/06-meralo/README.md) for env/setup (`db:setup`, `db:seed`, `npm run dev`).
 
 ## Quick Start
 
@@ -108,4 +139,4 @@ Check each project's `README.md` for prerequisites, environment variables, ports
 
 ## Status
 
-Stages 1-6 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md): PostgreSQL migration + deployment/CI for Stage 5, and a native Sesotho copy review + deployment for Stage 6.
+Stages 1-6 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
