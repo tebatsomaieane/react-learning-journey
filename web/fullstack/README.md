@@ -1,4 +1,4 @@
-# Full-stack
+﻿# Full-stack
 
 Applications that ship a UI and their own server/database.
 
@@ -6,6 +6,7 @@ Applications that ship a UI and their own server/database.
 | --- | --- |
 | `04-fullstack-projects` | React (Vite) client + Express API, JSON persistence |
 | `06-meralo` | Next.js 14 + MySQL 8, JWT auth, PDF, WhatsApp, EN/ST |
+| `10-nestjs-notes` | NestJS 11 + TypeORM + JWT + Socket.IO, React client |
 
 `04-fullstack-projects` runs as two processes (client + server).
 `06-meralo` needs a running MySQL 8 server and an `.env.local`.
