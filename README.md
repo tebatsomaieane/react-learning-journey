@@ -1,8 +1,4 @@
 ﻿# Full-Stack Learning Journey
-Stages 1-11 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
-│   ├── 10-nestjs-notes/
-│   └── 11-django-notes/
-# Full-Stack Learning Journey
 
 A structured, hands-on monorepo documenting my growth from React fundamentals to production-style backend and full-stack applications. Each project is self-contained, runnable, and documented with the decisions behind it.
 
@@ -23,6 +19,7 @@ The goal is simple: understand every concept, rebuild each project from scratch,
 | 9 | [01-pocket-tasks](./mobile/01-pocket-tasks/) | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 | 10 | [10-nestjs-notes](./web/fullstack/10-nestjs-notes/) | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
 | 11 | [11-django-notes](./web/fullstack/11-django-notes/) | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
+| 12 | [12-spring-notes](./web/fullstack/12-spring-notes/) | Full-stack | Spring Boot 3.3, JPA, JWT, SSE, React | Built |
 
 See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
@@ -39,7 +36,10 @@ See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 │   │   └── 08-reading-list/
 │   └── fullstack/                # Apps with both UI and server/database
 │       ├── 04-fullstack-projects/
-│       └── 06-meralo/
+│       ├── 06-meralo/
+│       ├── 10-nestjs-notes/
+│       ├── 11-django-notes/
+│       └── 12-spring-notes/
 ├── backend/                      # Standalone server/API projects
 │   └── 05-express-and-apis/
 ├── mobile/                       # Mobile application projects
@@ -171,6 +171,13 @@ npm run start
 **What's inside:** Team Notes board with JWT access/refresh, filters, ownership, SSE updates, Django admin, and seed data.  
 **Demonstrates:** MVT, ORM/migrations/indexes, serializers, viewsets/routers, permissions, throttling, middleware, signals, SSE, OpenAPI, DRF tests.  
 **Run:** see the [project README](./web/fullstack/11-django-notes/README.md) (API on :8000, client on :5173).
+
+### 12) Spring Notes - `web/fullstack/12-spring-notes`
+**Purpose:** Learn JVM backend architecture with Spring Boot.  
+**What's inside:** Team Notes board with JWT + refresh rotation, JPA/Bean Validation, filters, interceptors, AOP, pagination, SSE updates, OpenAPI, and Actuator; React client.  
+**Demonstrates:** DI/IoC, MVC flow, Spring Security, BCrypt, JPQL/EntityGraph, transactions, optimistic locking, validation, AOP, application events, SSE, MockMvc tests.  
+**Run:** see the [project README](./web/fullstack/12-spring-notes/README.md) (API on :8081, client on :5173).
+
 ## Quick Start
 
 Every project is independent:
@@ -196,4 +203,4 @@ Check each project's `README.md` for prerequisites, environment variables, ports
 
 ## Status
 
-Stages 1-11 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
+Stages 1-12 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).

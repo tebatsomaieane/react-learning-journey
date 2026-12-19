@@ -19,6 +19,7 @@ The single source of truth for where this journey is, what it proves, and what c
 | 9 | `mobile/01-pocket-tasks` | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 | 10 | `web/fullstack/10-nestjs-notes` | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
 | 11 | `web/fullstack/11-django-notes` | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
+| 12 | `web/fullstack/12-spring-notes` | Full-stack | Spring Boot 3.3, JPA, JWT, SSE, React | Built |
 
 ## Stage Details
 
@@ -81,6 +82,11 @@ The single source of truth for where this journey is, what it proves, and what c
 **Folder:** `web/fullstack/11-django-notes`  
 **Covers:** Django MVT, ORM/migrations/indexes, DRF serializers/viewsets/routers, JWT, permissions, throttling, middleware, signals, admin, SSE, OpenAPI, tests.  
 **Proves:** a Python full-stack architecture with different backend patterns from NestJS.
+
+### Stage 12 - Spring Notes (Built)
+**Folder:** `web/fullstack/12-spring-notes`  
+**Covers:** Spring Boot 3.3, DI/IoC, MVC filters/interceptors, Spring Security JWT + refresh rotation, BCrypt, CORS, Bean Validation, JPA/Hibernate, EntityGraph, transactions, optimistic locking, AOP, application events, SSE, pagination, OpenAPI, Actuator, MockMvc tests.  
+**Proves:** a JVM full-stack architecture with mature framework conventions and explicit trade-offs.
 ## Later Milestones (Planned)
 
 | Milestone | Depends on | Notes |
