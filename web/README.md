@@ -11,6 +11,8 @@ owning a server.
 - `01-react-foundations` - React fundamentals, hooks, and three beginner projects
 - `02-routing-and-apis` - React Router, protected routes, real API fetching
 - `03-advanced-state` - Context + `useReducer` and Zustand
+- `07-focus-timer` - Pomodoro-style focus timer (hooks, persistence, Web Audio)
+- `08-reading-list` - Reading list in vanilla TypeScript + Vite (no framework)
 
 ## Full-stack (`fullstack/`)
 

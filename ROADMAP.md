@@ -14,6 +14,9 @@ The single source of truth for where this journey is, what it proves, and what c
 | 4 | `web/fullstack/04-fullstack-projects` | Full-stack | React + Express CRUD, JSON persistence | Built |
 | 5 | `backend/05-express-and-apis` | Backend | Layered Express API, SQLite, JWT, tests | Built |
 | 6 | `web/fullstack/06-meralo` | Full-stack | Next.js + MySQL quotation system (product slice) | Built |
+| 7 | `web/frontend/07-focus-timer` | Frontend | Pomodoro timer, custom hooks, persistence, browser APIs | Built |
+| 8 | `web/frontend/08-reading-list` | Frontend | Vanilla TypeScript, DOM rendering, localStorage | Built |
+| 9 | `mobile/01-pocket-tasks` | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 
 ## Stage Details
 
@@ -49,6 +52,22 @@ The single source of truth for where this journey is, what it proves, and what c
 **Covers:** Next.js 14 App Router + TypeScript + Tailwind, MySQL schema/transactions, JWT cookie auth + middleware, Zod validation, server-owned totals, PDFKit PDFs, WhatsApp share flow, EN/ST UI, Vitest.  
 **Remaining:** native-speaker Sesotho review; hosted MySQL + deployment/CI; optional logo uploads/public share links.  
 **Proves:** end-to-end product slice with real constraints (multi-tenant data, auth, documents, i18n).
+
+
+### Stage 7 - Focus Timer (Built)
+**Folder:** `web/frontend/07-focus-timer`  
+**Covers:** Pomodoro focus/break timer, custom hooks, `localStorage` persistence, end-timestamp countdown, Web Audio chime, optional notifications.  
+**Proves:** small-scope product polish, hook composition, derived state, browser API integration.
+
+### Stage 8 - Reading List (Built)
+**Folder:** `web/frontend/08-reading-list`  
+**Covers:** Vanilla TypeScript + Vite reading list, typed store, DOM rendering, URL validation, `localStorage`.  
+**Proves:** working in a different (non-React) web stack with clean, typed state/render flow.
+
+### Stage 9 - Pocket Tasks (Built)
+**Folder:** `mobile/01-pocket-tasks`  
+**Covers:** Expo + React Native + TypeScript task app, `FlatList`, `Pressable`, AsyncStorage persistence, accessibility labels.  
+**Proves:** first mobile app with the same small-scope, local-first approach used in the web projects.
 
 ## Later Milestones (Planned)
 

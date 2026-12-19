@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Reading List</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">08 / Reading List</p>
+        <h1>Reading List</h1>
+        <p class="lede">Save things to read, track what you finish. Small, local, no account.</p>
+      </header>
+
+      <main class="card">
+        <form id="add-form" class="add-form">
+          <label class="field">
+            <span>Title</span>
+            <input id="title" name="title" type="text" placeholder="e.g. MDN: Fetch API" required maxlength="120" />
+          </label>
+          <label class="field">
+            <span>URL</span>
+            <input id="url" name="url" type="url" placeholder="https://..." required maxlength="500" />
+          </label>
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <p id="form-error" class="form-error" role="status" aria-live="polite"></p>
+
+        <div class="toolbar">
+          <div class="filters" aria-label="Filter">
+            <button class="filter active" data-filter="all">All <span id="count-all" class="count">0</span></button>
+            <button class="filter" data-filter="unread">Unread <span id="count-unread" class="count">0</span></button>
+            <button class="filter" data-filter="read">Read <span id="count-read" class="count">0</span></button>
+          </div>
+          <button id="clear-read" class="ghost" type="button">Clear read</button>
+        </div>
+
+        <ul id="list" class="list" aria-label="Reading items" aria-live="polite"></ul>
+        <p id="empty" class="empty">Nothing here yet. Add something you want to read.</p>
+      </main>
+
+      <footer class="footer">
+        <span>Built with TypeScript + Vite</span>
+        <span class="muted">Stored in your browser</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

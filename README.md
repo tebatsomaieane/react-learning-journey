@@ -14,6 +14,9 @@ The goal is simple: understand every concept, rebuild each project from scratch,
 | 4 | [04-fullstack-projects](./web/fullstack/04-fullstack-projects/) | Full-stack | React, Express, JSON persistence | Built |
 | 5 | [05-express-and-apis](./backend/05-express-and-apis/) | Backend | Node.js, Express, SQLite, JWT, Zod, Vitest | Built |
 | 6 | [06-meralo](./web/fullstack/06-meralo/) | Full-stack | Next.js 14, TypeScript, MySQL, Tailwind, PDFKit | Built |
+| 7 | [07-focus-timer](./web/frontend/07-focus-timer/) | Frontend | React 19, Vite, Web Audio, localStorage | Built |
+| 8 | [08-reading-list](./web/frontend/08-reading-list/) | Frontend | TypeScript, Vite, DOM APIs, localStorage | Built |
+| 9 | [01-pocket-tasks](./mobile/01-pocket-tasks/) | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 
 See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
@@ -21,17 +24,20 @@ See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
 ```text
 .
-├── web/                         # Browser-based applications
-│   ├── frontend/                # Client-only apps (no owned server)
+├── web/                          # Browser-based applications
+│   ├── frontend/                 # Client-only apps (no owned server)
 │   │   ├── 01-react-foundations/
 │   │   ├── 02-routing-and-apis/
-│   │   └── 03-advanced-state/
-│   └── fullstack/               # Apps with both UI and server/database
+│   │   ├── 03-advanced-state/
+│   │   ├── 07-focus-timer/
+│   │   └── 08-reading-list/
+│   └── fullstack/                # Apps with both UI and server/database
 │       ├── 04-fullstack-projects/
 │       └── 06-meralo/
-├── backend/                     # Standalone server/API projects
+├── backend/                      # Standalone server/API projects
 │   └── 05-express-and-apis/
-├── mobile/                      # Planned mobile projects
+├── mobile/                       # Mobile application projects
+│   └── 01-pocket-tasks/
 ├── README.md
 └── ROADMAP.md
 ```
@@ -114,6 +120,39 @@ npm test
 **Demonstrates:** Next.js 14 App Router + TypeScript, MySQL schema/transactions, JWT cookie auth + middleware, Zod validation, server-owned totals, PDFKit generation, bilingual UI, Vitest.  
 **Run (Node.js 20+ and MySQL 8):** see the [project README](./web/fullstack/06-meralo/README.md) for env/setup (`db:setup`, `db:seed`, `npm run dev`).
 
+
+### 7) Focus Timer - `web/frontend/07-focus-timer`
+**Purpose:** A small, polished utility app to practice hooks and browser APIs.  
+**What's inside:** Pomodoro-style timer with focus/break modes, task label, daily session count, and local persistence.  
+**Demonstrates:** custom hooks (`useTimer`, `useLocalStorage`), end-timestamp timing (no drift), derived state, interval cleanup, Web Audio chime, optional notifications, accessible UI.  
+**Run:**
+```bash
+cd web/frontend/07-focus-timer
+npm install
+npm run dev
+```
+
+### 8) Reading List - `web/frontend/08-reading-list`
+**Purpose:** Practice a different web stack with a small, useful app.  
+**What's inside:** Link-saving list with read/unread filter, duplicate/URL validation, and local persistence.  
+**Demonstrates:** vanilla TypeScript + Vite (no framework), typed store, DOM rendering from state, `localStorage`, accessible controls.  
+**Run:**
+```bash
+cd web/frontend/08-reading-list
+npm install
+npm run dev
+```
+
+### 9) Pocket Tasks - `mobile/01-pocket-tasks`
+**Purpose:** Start mobile development with a small, local-first app.  
+**What's inside:** Expo/React Native task list with add/complete/delete, filters, and device persistence.  
+**Demonstrates:** React Native core components, `FlatList`, `Pressable`, AsyncStorage, derived counts, basic accessibility.  
+**Run:**
+```bash
+cd mobile/01-pocket-tasks
+npm install
+npm run start
+```
 ## Quick Start
 
 Every project is independent:
@@ -139,4 +178,4 @@ Check each project's `README.md` for prerequisites, environment variables, ports
 
 ## Status
 
-Stages 1-6 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
+Stages 1-9 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).

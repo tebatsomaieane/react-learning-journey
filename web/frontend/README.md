@@ -8,6 +8,8 @@ APIs instead of owning a server.
 | `01-react-foundations` | React core, hooks, forms, three beginner projects |
 | `02-routing-and-apis` | React Router, protected routes, data fetching |
 | `03-advanced-state` | Context + `useReducer`, Zustand |
+| `07-focus-timer` | Pomodoro timer, custom hooks, localStorage, Web Audio/notifications |
+| `08-reading-list` | Vanilla TypeScript + Vite, DOM rendering, localStorage |
 
 Run any of them:
 
