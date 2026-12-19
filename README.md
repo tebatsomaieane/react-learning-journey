@@ -1,6 +1,7 @@
 ﻿# Full-Stack Learning Journey
-Stages 1-10 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
-│   └── 10-nestjs-notes/
+Stages 1-11 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
+│   ├── 10-nestjs-notes/
+│   └── 11-django-notes/
 # Full-Stack Learning Journey
 
 A structured, hands-on monorepo documenting my growth from React fundamentals to production-style backend and full-stack applications. Each project is self-contained, runnable, and documented with the decisions behind it.
@@ -21,6 +22,7 @@ The goal is simple: understand every concept, rebuild each project from scratch,
 | 8 | [08-reading-list](./web/frontend/08-reading-list/) | Frontend | TypeScript, Vite, DOM APIs, localStorage | Built |
 | 9 | [01-pocket-tasks](./mobile/01-pocket-tasks/) | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 | 10 | [10-nestjs-notes](./web/fullstack/10-nestjs-notes/) | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
+| 11 | [11-django-notes](./web/fullstack/11-django-notes/) | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
 
 See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
@@ -163,6 +165,12 @@ npm run start
 **What's inside:** Team Notes board with JWT auth, CRUD, ownership rules, Swagger, and WebSocket updates; React client.  
 **Demonstrates:** modules/DI, middleware, guards, pipes, interceptors, filters, decorators, DTO validation, TypeORM, REST + WebSocket, Jest/Supertest.  
 **Run:** see the [project README](./web/fullstack/10-nestjs-notes/README.md) (API on :4001, client on :5173).
+
+### 11) Django Notes - `web/fullstack/11-django-notes`
+**Purpose:** Learn Django/DRF backend patterns next to NestJS.  
+**What's inside:** Team Notes board with JWT access/refresh, filters, ownership, SSE updates, Django admin, and seed data.  
+**Demonstrates:** MVT, ORM/migrations/indexes, serializers, viewsets/routers, permissions, throttling, middleware, signals, SSE, OpenAPI, DRF tests.  
+**Run:** see the [project README](./web/fullstack/11-django-notes/README.md) (API on :8000, client on :5173).
 ## Quick Start
 
 Every project is independent:
@@ -188,4 +196,4 @@ Check each project's `README.md` for prerequisites, environment variables, ports
 
 ## Status
 
-Stages 1-10 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).
+Stages 1-11 are built and runnable. Remaining work is tracked in [ROADMAP.md](./ROADMAP.md) (Stage 5: PostgreSQL migration + deployment/CI; Stage 6: native Sesotho copy review + deployment).

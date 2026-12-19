@@ -18,6 +18,7 @@ The single source of truth for where this journey is, what it proves, and what c
 | 8 | `web/frontend/08-reading-list` | Frontend | Vanilla TypeScript, DOM rendering, localStorage | Built |
 | 9 | `mobile/01-pocket-tasks` | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
 | 10 | `web/fullstack/10-nestjs-notes` | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
+| 11 | `web/fullstack/11-django-notes` | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
 
 ## Stage Details
 
@@ -75,6 +76,11 @@ The single source of truth for where this journey is, what it proves, and what c
 **Folder:** `web/fullstack/10-nestjs-notes`  
 **Covers:** NestJS modules/DI, middleware, guards, pipes, interceptors, filters, DTO validation, TypeORM, JWT, REST + WebSocket, Swagger, Jest/Supertest.  
 **Proves:** modern TypeScript backend architecture with a light React client.
+
+### Stage 11 - Django Notes (Built)
+**Folder:** `web/fullstack/11-django-notes`  
+**Covers:** Django MVT, ORM/migrations/indexes, DRF serializers/viewsets/routers, JWT, permissions, throttling, middleware, signals, admin, SSE, OpenAPI, tests.  
+**Proves:** a Python full-stack architecture with different backend patterns from NestJS.
 ## Later Milestones (Planned)
 
 | Milestone | Depends on | Notes |

@@ -21,6 +21,7 @@ Apps that own both a UI and a server/database.
 - `04-fullstack-projects` - React client + Express API (JSON persistence)
 - `06-meralo` - Next.js + MySQL quotation system (EN/ST)
 - `10-nestjs-notes` - NestJS + TypeORM + JWT + Socket.IO notes app
+- `11-django-notes` - Django 6 + DRF + JWT + SSE notes app
 
 Each project is self-contained: `cd` into it, `npm install`, then `npm run dev`.
 See [`frontend/README.md`](./frontend/README.md) and
