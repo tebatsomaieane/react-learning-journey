@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+﻿import { FormEvent, useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import { api, AuthResult, Note, TOKEN_KEY, token } from "./api";
 
@@ -26,9 +26,9 @@ export default function App() {
   useEffect(() => {
     if (token()) {
       setAuth({ accessToken: token()!, user: { id: 0, email: "", name: "" } });
-      loadNotes();
-      const socket = io({ path: "/socket.io" });
-      socket.on("notes:changed", () => loadNotes());
+      void loadNotes();
+      const socket = io({ path: "/socket.io", auth: { token: token() } });
+      socket.on("notes:changed", () => void loadNotes());
       return () => {
         socket.disconnect();
       };
@@ -45,7 +45,7 @@ export default function App() {
       });
       localStorage.setItem(TOKEN_KEY, result.accessToken);
       setAuth(result);
-      loadNotes();
+      await loadNotes();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -58,7 +58,7 @@ export default function App() {
     try {
       await api("/notes", { method: "POST", body: JSON.stringify({ title }) });
       setTitle("");
-      loadNotes();
+      await loadNotes();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -67,7 +67,7 @@ export default function App() {
   async function toggle(note: Note) {
     try {
       await api(`/notes/${note.id}`, { method: "PATCH", body: JSON.stringify({ done: !note.done }) });
-      loadNotes();
+      await loadNotes();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -76,7 +76,7 @@ export default function App() {
   async function remove(note: Note) {
     try {
       await api(`/notes/${note.id}`, { method: "DELETE" });
-      loadNotes();
+      await loadNotes();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -95,12 +95,12 @@ export default function App() {
           <p className="eyebrow">10 / NestJS Full Stack</p>
           <h1>Team Notes</h1>
           <p className="muted">Sign in to a NestJS API with JWT auth and live updates.</p>
-          <form onSubmit={(e) => authenticate(e, "login")}>
+          <form onSubmit={(e) => void authenticate(e, "login")}>
             <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
             <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
             <div className="row">
               <button className="primary" type="submit">Log in</button>
-              <button className="secondary" type="button" onClick={(e) => authenticate(e as unknown as FormEvent, "register")}>Register</button>
+              <button className="secondary" type="button" onClick={(e) => void authenticate(e as unknown as FormEvent, "register")}>Register</button>
             </div>
           </form>
           {error && <p className="error" role="status">{error}</p>}
@@ -119,7 +119,7 @@ export default function App() {
         <button className="secondary" onClick={logout}>Log out</button>
       </header>
       <div className="card">
-        <form className="row" onSubmit={addNote}>
+        <form className="row" onSubmit={(e) => void addNote(e)}>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New note..." maxLength={120} />
           <button className="primary" type="submit">Add</button>
         </form>
@@ -129,10 +129,10 @@ export default function App() {
             {notes.map((note) => (
               <li key={note.id}>
                 <label className="note">
-                  <input type="checkbox" checked={note.done} onChange={() => toggle(note)} />
+                  <input type="checkbox" checked={note.done} onChange={() => void toggle(note)} />
                   <span className={note.done ? "done" : ""}>{note.title}</span>
                 </label>
-                <button className="link" onClick={() => remove(note)}>Delete</button>
+                <button className="link" onClick={() => void remove(note)}>Delete</button>
               </li>
             ))}
             {notes.length === 0 && <p className="muted empty">No notes yet. Add your first one.</p>}

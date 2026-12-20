@@ -1,4 +1,4 @@
-type Note = {
+﻿type Note = {
   id: number;
   title: string;
   body: string;
@@ -45,5 +45,47 @@ async function api<T>(path: string, init: RequestInit = {}, retry = true): Promi
   return (await res.json()) as T;
 }
 
+async function subscribeNotes(onChanged: () => void): Promise<() => void> {
+  const controller = new AbortController();
+
+  const connect = async () => {
+    while (!controller.signal.aborted) {
+      const access = localStorage.getItem(ACCESS);
+      if (!access) return;
+      try {
+        const response = await fetch("/api/events/notes/", {
+          headers: { Authorization: `Bearer ${access}` },
+          signal: controller.signal,
+        });
+        if (response.status === 401 || response.status === 403) return;
+        if (!response.ok || !response.body) {
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          continue;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        while (!controller.signal.aborted) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split("\n\n");
+          buffer = frames.pop() ?? "";
+          for (const frame of frames) {
+            if (frame.includes("event: notes.changed")) onChanged();
+          }
+        }
+      } catch {
+        if (controller.signal.aborted) return;
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+    }
+  };
+
+  void connect();
+  return () => controller.abort();
+}
+
 export type { Note, Tokens };
-export { api, ACCESS, REFRESH };
+export { api, ACCESS, REFRESH, subscribeNotes };

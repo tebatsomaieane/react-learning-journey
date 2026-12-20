@@ -20,6 +20,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 @Service
 @Transactional
 public class NoteService {
@@ -49,18 +55,26 @@ public class NoteService {
             int size
     ) {
         String cleanQuery = query == null || query.isBlank() ? null : query.trim();
-        Page<Note> result = notes.search(
+        Page<Long> ids = notes.searchIds(
                 ownerId,
                 status,
                 cleanQuery,
                 PageRequest.of(page, size, Sort.by("updatedAt").descending())
         );
+        List<Note> loaded = notes.findWithActivitiesByIdIn(ids.getContent());
+        Map<Long, Note> byId = loaded.stream().collect(Collectors.toMap(Note::getId, Function.identity()));
+        List<NoteResponse> content = ids.getContent().stream()
+                .map(byId::get)
+                .filter(java.util.Objects::nonNull)
+                .sorted(Comparator.comparing(Note::getUpdatedAt).reversed())
+                .map(NoteMapper::toResponse)
+                .toList();
         return new PagedResponse<>(
-                result.getContent().stream().map(NoteMapper::toResponse).toList(),
-                result.getNumber(),
-                result.getSize(),
-                result.getTotalElements(),
-                result.getTotalPages()
+                content,
+                ids.getNumber(),
+                ids.getSize(),
+                ids.getTotalElements(),
+                ids.getTotalPages()
         );
     }
 

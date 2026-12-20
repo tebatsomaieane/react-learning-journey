@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
+﻿import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { Note } from "./note.entity";
@@ -25,9 +25,8 @@ export class NotesService {
   }
 
   async findOneOwned(userId: number, id: number) {
-    const note = await this.repo.findOne({ where: { id } });
+    const note = await this.repo.findOne({ where: { id, ownerId: userId } });
     if (!note) throw new NotFoundException("Note not found");
-    if (note.ownerId !== userId) throw new ForbiddenException("Not your note");
     return note;
   }
 
@@ -42,7 +41,7 @@ export class NotesService {
   async remove(userId: number, id: number) {
     const note = await this.findOneOwned(userId, id);
     await this.repo.remove(note);
-    this.gateway.emitChange("deleted", { id });
+    this.gateway.emitChange("deleted", { id, ownerId: userId });
     return { deleted: true };
   }
 }

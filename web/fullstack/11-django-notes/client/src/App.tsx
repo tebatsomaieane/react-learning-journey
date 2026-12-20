@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useState } from "react";
-import { ACCESS, api, Note, REFRESH, Tokens } from "./api";
+﻿import { FormEvent, useCallback, useEffect, useState } from "react";
+import { ACCESS, api, Note, REFRESH, subscribeNotes, Tokens } from "./api";
 
 export default function App() {
   const [username, setUsername] = useState("alice");
@@ -11,7 +11,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function load() {
+  const load = useCallback(async () => {
     if (!localStorage.getItem(ACCESS)) return;
     setLoading(true);
     try {
@@ -22,19 +22,30 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [status]);
 
   useEffect(() => {
-    if (authed) {
-      load();
-      const source = new EventSource("/api/events/notes/", { withCredentials: true });
-      source.addEventListener("notes.changed", () => load());
-      return () => source.close();
-    }
-  }, [authed, status]);
+    if (!authed) return;
+    void load();
 
-  async function auth(e: FormEvent, mode: "login" | "register") {
-    e.preventDefault();
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    subscribeNotes(() => {
+      if (!cancelled) void load();
+    })
+      .then((close) => {
+        if (cancelled) close();
+        else unsubscribe = close;
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
+  }, [authed, load]);
+
+  async function auth(mode: "login" | "register") {
     setError("");
     try {
       const body = mode === "login"
@@ -58,7 +69,7 @@ export default function App() {
     try {
       await api("/notes/", { method: "POST", body: JSON.stringify({ title, status: "todo", priority: "medium" }) });
       setTitle("");
-      load();
+      await load();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -67,7 +78,7 @@ export default function App() {
   async function change(note: Note, patch: Partial<Note>) {
     try {
       await api(`/notes/${note.id}/`, { method: "PATCH", body: JSON.stringify(patch) });
-      load();
+      await load();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -76,7 +87,7 @@ export default function App() {
   async function remove(note: Note) {
     try {
       await api(`/notes/${note.id}/`, { method: "DELETE" });
-      load();
+      await load();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -96,12 +107,12 @@ export default function App() {
           <p className="eyebrow">11 / Django Full Stack</p>
           <h1>Team Notes</h1>
           <p className="muted">Django REST Framework with JWT, filters, signals, and SSE live updates.</p>
-          <form onSubmit={(e) => auth(e, "login")}>
+          <form onSubmit={(e) => { e.preventDefault(); void auth("login"); }}>
             <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} required /></label>
             <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
             <div className="row">
               <button className="primary" type="submit">Log in</button>
-              <button className="secondary" type="button" onClick={(e) => auth(e as unknown as FormEvent, "register")}>Register</button>
+              <button className="secondary" type="button" onClick={() => void auth("register")}>Register</button>
             </div>
           </form>
           {error && <p className="error" role="status">{error}</p>}
@@ -120,7 +131,7 @@ export default function App() {
         <button className="secondary" onClick={logout}>Log out</button>
       </header>
       <div className="card">
-        <form className="row" onSubmit={add}>
+        <form className="row" onSubmit={(e) => void add(e)}>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New note..." maxLength={120} />
           <button className="primary" type="submit">Add</button>
         </form>
@@ -139,7 +150,7 @@ export default function App() {
                 <div>
                   <strong>{note.title}</strong>
                   <div className="meta">
-                    <select value={note.status} onChange={(e) => change(note, { status: e.target.value } as Partial<Note>)}>
+                    <select value={note.status} onChange={(e) => void change(note, { status: e.target.value } as Partial<Note>)}>
                       <option value="todo">todo</option>
                       <option value="doing">doing</option>
                       <option value="done">done</option>
@@ -147,7 +158,7 @@ export default function App() {
                     <span className={`priority ${note.priority}`}>{note.priority}</span>
                   </div>
                 </div>
-                <button className="link" onClick={() => remove(note)}>Delete</button>
+                <button className="link" onClick={() => void remove(note)}>Delete</button>
               </li>
             ))}
             {notes.length === 0 && <p className="muted empty">No notes match this filter.</p>}

@@ -8,29 +8,35 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @Component
 public class NoteEventBus {
-    private final List<SseEmitter> emitters = new CopyOnWriteArrayList<>();
+    private final Map<Long, CopyOnWriteArrayList<SseEmitter>> emitters = new ConcurrentHashMap<>();
 
-    public SseEmitter subscribe() {
+    public SseEmitter subscribe(Long ownerId) {
         SseEmitter emitter = new SseEmitter(60_000L);
-        emitters.add(emitter);
-        emitter.onCompletion(() -> emitters.remove(emitter));
-        emitter.onTimeout(() -> emitters.remove(emitter));
+        emitters.computeIfAbsent(ownerId, ignored -> new CopyOnWriteArrayList<>()).add(emitter);
+        emitter.onCompletion(() -> remove(ownerId, emitter));
+        emitter.onTimeout(() -> remove(ownerId, emitter));
+        emitter.onError((ignored) -> remove(ownerId, emitter));
 
         try {
             emitter.send(SseEmitter.event().name("ready").data(Map.of("message", "connected")));
         } catch (IOException exception) {
-            emitters.remove(emitter);
+            remove(ownerId, emitter);
         }
         return emitter;
     }
 
     @EventListener
     public void on(NoteChangedEvent event) {
-        for (SseEmitter emitter : emitters) {
+        List<SseEmitter> ownerEmitters = emitters.get(event.ownerId());
+        if (ownerEmitters == null) {
+            return;
+        }
+        for (SseEmitter emitter : ownerEmitters) {
             try {
                 emitter.send(SseEmitter.event()
                         .name("notes.changed")
@@ -39,8 +45,19 @@ public class NoteEventBus {
                                 "noteId", event.noteId() == null ? "" : event.noteId()
                         )));
             } catch (IOException | IllegalStateException exception) {
-                emitters.remove(emitter);
+                remove(event.ownerId(), emitter);
             }
+        }
+    }
+
+    private void remove(Long ownerId, SseEmitter emitter) {
+        CopyOnWriteArrayList<SseEmitter> ownerEmitters = emitters.get(ownerId);
+        if (ownerEmitters == null) {
+            return;
+        }
+        ownerEmitters.remove(emitter);
+        if (ownerEmitters.isEmpty()) {
+            emitters.remove(ownerId, ownerEmitters);
         }
     }
 }

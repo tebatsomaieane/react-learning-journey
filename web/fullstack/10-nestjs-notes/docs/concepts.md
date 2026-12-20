@@ -1,4 +1,4 @@
-# Backend concepts in this project
+﻿# Backend concepts in this project
 
 This file explains the ideas behind the code in plain language. Short snippets point you at the real files.
 
@@ -86,3 +86,4 @@ The e2e test (`test/app.e2e.spec.ts`) boots a real Nest app with an in-memory SQ
 - `synchronize: true` is convenient but unsafe for production; use migrations.
 - JWT in `localStorage` is simple for learning; httpOnly cookies are safer.
 - Responses are wrapped in `{ ok, data }`; some APIs return the raw resource instead. Both are valid - consistency matters more.
+

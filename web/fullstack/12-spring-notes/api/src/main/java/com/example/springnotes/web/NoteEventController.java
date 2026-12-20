@@ -1,7 +1,9 @@
 package com.example.springnotes.web;
 
+import com.example.springnotes.security.UserPrincipal;
 import com.example.springnotes.service.NoteEventBus;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +19,7 @@ public class NoteEventController {
     }
 
     @GetMapping(value = "/notes", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    SseEmitter notes() {
-        return eventBus.subscribe();
+    SseEmitter notes(@AuthenticationPrincipal UserPrincipal principal) {
+        return eventBus.subscribe(principal.getId());
     }
 }

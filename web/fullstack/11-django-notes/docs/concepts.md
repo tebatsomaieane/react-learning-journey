@@ -1,4 +1,4 @@
-# Django backend concepts
+﻿# Django backend concepts
 
 This project deliberately uses a different set of backend ideas from the Express and NestJS projects.
 
@@ -58,3 +58,4 @@ REST handles CRUD over `/api/notes/`. `NoteEventStreamView` adds a second API st
 - ViewSets save code but hide individual endpoint behavior; prefer plain views when endpoints differ a lot.
 - Signals are implicit; explicit calls are easier to trace.
 - SSE is simpler than WebSocket but only pushes one way and keeps a connection open per client.
+

@@ -1,4 +1,4 @@
-# Spring Boot backend concepts
+﻿# Spring Boot backend concepts
 
 This project is the JVM comparison point for the other full stacks.
 
@@ -91,3 +91,4 @@ Ownership is enforced by querying `where id = :id and owner.id = :ownerId`; anot
 - Roles exist in the model but there is no admin UI or role-specific endpoint yet.
 - The SSE bus is process-local and emits to every connected client; production needs per-user channels.
 - The wrapper on Windows was simplified to invoke the bundled Maven Wrapper jar directly because the generated `.cmd` had a UTF-8 BOM that PowerShell could not run.
+
