@@ -4,14 +4,17 @@ Mobile application projects.
 
 | Project | Stack | Focus |
 | --- | --- | --- |
-| `01-pocket-tasks` | Expo, React Native, TypeScript, AsyncStorage | First mobile app: task list with local persistence |
+| `01-pocket-tasks` | Flutter, Dart, `shared_preferences` | Local-first task app with clean Flutter structure and tests |
 
 ## Run
 
+Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install).
+
 ```bash
 cd mobile/01-pocket-tasks
-npm install
-npm run start
+flutter pub get
+flutter run        # device/emulator
+flutter test       # unit + widget tests
 ```
 
-Use Expo Go on a device, or an emulator/simulator. See each project's README for details.
+See each project's README for details.

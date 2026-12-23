@@ -1,6 +1,6 @@
-﻿# Backend
+﻿# Web Backend
 
-Standalone server and API projects. These do not ship a browser UI; they are meant to be consumed by a client, tests, or API tools.
+Standalone web API projects. These do not ship a browser UI; they are meant to be consumed by a client, tests, or API tools.
 
 ## Projects
 
@@ -19,12 +19,4 @@ npm test
 
 Requires Node.js 22.5+ (built-in `node:sqlite`). See the project README for environment variables and API details.
 
-## Guidelines
-
-- Keep HTTP, business rules, and data access separated (routes/controllers/services/repositories).
-- Validate input at the boundary; never trust client data.
-- Enforce auth and ownership on the server.
-- Return consistent error shapes and correct status codes.
-- Add/keep tests for happy paths, validation, and authorization boundaries.
-
-Back to the [repository overview](../README.md).
+Back to the [web overview](../README.md).

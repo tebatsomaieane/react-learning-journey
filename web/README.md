@@ -1,12 +1,10 @@
 ﻿# Web
 
-Browser-based applications, split by whether they are client-only or ship their
-own server/database.
+Browser-based web projects: client-only frontends, full-stack apps, and standalone web APIs.
 
 ## Frontend (`frontend/`)
 
-Client-only apps - they run in the browser and call external APIs rather than
-owning a server.
+Client-only apps - they run in the browser and call external APIs rather than owning a server.
 
 - `01-react-foundations` - React fundamentals, hooks, and three beginner projects
 - `02-routing-and-apis` - React Router, protected routes, real API fetching
@@ -27,5 +25,13 @@ Apps that own both a UI and a server/database.
 Each project is self-contained: `cd` into it, `npm install`, then `npm run dev`.
 See [`frontend/README.md`](./frontend/README.md) and
 [`fullstack/README.md`](./fullstack/README.md) for details.
+
+## Backend (`backend/`)
+
+Standalone web APIs with no bundled UI.
+
+- `05-express-and-apis` - Express + SQLite task-manager API (JWT, validation, tests)
+
+See [`backend/README.md`](./backend/README.md) for details.
 
 Back to the [repository overview](../README.md).

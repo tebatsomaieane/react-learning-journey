@@ -12,7 +12,7 @@ The goal is simple: understand every concept, rebuild each project from scratch,
 | 2 | [02-routing-and-apis](./web/frontend/02-routing-and-apis/) | Frontend | React, React Router, Fetch API | Built |
 | 3 | [03-advanced-state](./web/frontend/03-advanced-state/) | Frontend | React, Context, `useReducer`, Zustand | Built |
 | 4 | [04-fullstack-projects](./web/fullstack/04-fullstack-projects/) | Full-stack | React, Express, JSON persistence | Built |
-| 5 | [05-express-and-apis](./backend/05-express-and-apis/) | Backend | Node.js, Express, SQLite, JWT, Zod, Vitest | Built |
+| 5 | [05-express-and-apis](./web/backend/05-express-and-apis/) | Backend API | Node.js, Express, SQLite, JWT, Zod, Vitest | Built |
 | 6 | [06-meralo](./web/fullstack/06-meralo/) | Full-stack | Next.js 14, TypeScript, MySQL, Tailwind, PDFKit | Built |
 | 7 | [07-focus-timer](./web/frontend/07-focus-timer/) | Frontend | React 19, Vite, Web Audio, localStorage | Built |
 | 8 | [08-reading-list](./web/frontend/08-reading-list/) | Frontend | TypeScript, Vite, DOM APIs, localStorage | Built |
@@ -27,23 +27,23 @@ See [ROADMAP.md](./ROADMAP.md) for the stage-by-stage plan and remaining work.
 
 ```text
 .
-├── web/                          # Browser-based applications
+├── web/                          # Web applications and APIs
 │   ├── frontend/                 # Client-only apps (no owned server)
 │   │   ├── 01-react-foundations/
 │   │   ├── 02-routing-and-apis/
 │   │   ├── 03-advanced-state/
 │   │   ├── 07-focus-timer/
 │   │   └── 08-reading-list/
-│   └── fullstack/                # Apps with both UI and server/database
-│       ├── 04-fullstack-projects/
-│       ├── 06-meralo/
-│       ├── 10-nestjs-notes/
-│       ├── 11-django-notes/
-│       └── 12-spring-notes/
-├── backend/                      # Standalone server/API projects
-│   └── 05-express-and-apis/
-├── mobile/                       # Mobile application projects
-│   └── 01-pocket-tasks/
+│   ├── fullstack/                # Apps with both UI and server/database
+│   │   ├── 04-fullstack-projects/
+│   │   ├── 06-meralo/
+│   │   ├── 10-nestjs-notes/
+│   │   ├── 11-django-notes/
+│   │   └── 12-spring-notes/
+│   └── backend/                  # Standalone web API projects (no bundled UI)
+│       └── 05-express-and-apis/
+├── mobile/                       # Mobile applications
+│   └── 01-pocket-tasks/          # Flutter (Dart) task app
 ├── README.md
 └── ROADMAP.md
 ```
@@ -108,13 +108,13 @@ npm install
 npm run dev
 ```
 
-### 5) Express & APIs — `backend/05-express-and-apis`
+### 5) Express & APIs - `web/backend/05-express-and-apis`
 **Purpose:** Build a production-style REST API with real architecture and tests.  
-**What’s inside:** Task Manager API (users, projects, tasks) with JWT auth and automated tests.  
-**Demonstrates:** layered architecture (routes → controllers → services → repositories → db), SQLite schema/foreign keys, bcrypt/JWT auth, Zod validation, ownership rules (404-not-403), filtering/sorting/pagination, Vitest + Supertest.  
+**What's inside:** Task Manager API (users, projects, tasks) with JWT auth and automated tests.  
+**Demonstrates:** layered architecture (routes -> controllers -> services -> repositories -> db), SQLite schema/foreign keys, bcrypt/JWT auth, Zod validation, ownership rules (404-not-403), filtering/sorting/pagination, Vitest + Supertest.  
 **Run (Node.js 22.5+):**
 ```bash
-cd backend/05-express-and-apis
+cd web/backend/05-express-and-apis
 npm install
 npm run dev      # http://localhost:4000
 npm test
@@ -150,14 +150,15 @@ npm run dev
 ```
 
 ### 9) Pocket Tasks - `mobile/01-pocket-tasks`
-**Purpose:** Start mobile development with a small, local-first app.  
-**What's inside:** Expo/React Native task list with add/complete/delete, filters, and device persistence.  
-**Demonstrates:** React Native core components, `FlatList`, `Pressable`, AsyncStorage, derived counts, basic accessibility.  
-**Run:**
+**Purpose:** Practice mobile fundamentals in a small, local-first app.  
+**What's inside:** Flutter/Dart task list with add/complete/delete, filters, and on-device persistence.  
+**Demonstrates:** Flutter widgets/state, immutable models, `shared_preferences` persistence, widget/unit tests, clean app structure.  
+**Run (Flutter SDK required):**
 ```bash
 cd mobile/01-pocket-tasks
-npm install
-npm run start
+flutter pub get
+flutter run
+flutter test
 ```
 
 ### 10) NestJS Notes - `web/fullstack/10-nestjs-notes`

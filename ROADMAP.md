@@ -12,11 +12,11 @@ The single source of truth for where this journey is, what it proves, and what c
 | 2 | `web/frontend/02-routing-and-apis` | Frontend | React Router, protected routes, data fetching | Built |
 | 3 | `web/frontend/03-advanced-state` | Frontend | Context + `useReducer`, Zustand | Built |
 | 4 | `web/fullstack/04-fullstack-projects` | Full-stack | React + Express CRUD, JSON persistence | Built |
-| 5 | `backend/05-express-and-apis` | Backend | Layered Express API, SQLite, JWT, tests | Built |
+| 5 | `web/backend/05-express-and-apis` | Backend API | Layered Express API, SQLite, JWT, tests | Built |
 | 6 | `web/fullstack/06-meralo` | Full-stack | Next.js + MySQL quotation system (product slice) | Built |
 | 7 | `web/frontend/07-focus-timer` | Frontend | Pomodoro timer, custom hooks, persistence, browser APIs | Built |
 | 8 | `web/frontend/08-reading-list` | Frontend | Vanilla TypeScript, DOM rendering, localStorage | Built |
-| 9 | `mobile/01-pocket-tasks` | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
+| 9 | `mobile/01-pocket-tasks` | Mobile | Flutter, Dart, local persistence, widget tests | Built |
 | 10 | `web/fullstack/10-nestjs-notes` | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
 | 11 | `web/fullstack/11-django-notes` | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
 | 12 | `web/fullstack/12-spring-notes` | Full-stack | Spring Boot 3.3, JPA, JWT, SSE, React | Built |
@@ -45,7 +45,7 @@ The single source of truth for where this journey is, what it proves, and what c
 **Proves:** client/server boundary, REST verbs/status codes, validation on the server.
 
 ### Stage 5 — Express & APIs (Built)
-**Folder:** `backend/05-express-and-apis`  
+**Folder:** `web/backend/05-express-and-apis`  
 **Covers:** layered architecture (routes -> controllers -> services -> repositories -> db), SQLite schema/foreign keys, JWT auth + bcrypt, Zod validation, ownership rules, filtering/sorting/pagination, Vitest + Supertest (21 tests).  
 **Remaining:** PostgreSQL + migrations; deployment/CI (logging, CORS hardening, pipeline); optional React client against this API.  
 **Proves:** production-style API design, security basics, testable business logic.
@@ -69,8 +69,8 @@ The single source of truth for where this journey is, what it proves, and what c
 
 ### Stage 9 - Pocket Tasks (Built)
 **Folder:** `mobile/01-pocket-tasks`  
-**Covers:** Expo + React Native + TypeScript task app, `FlatList`, `Pressable`, AsyncStorage persistence, accessibility labels.  
-**Proves:** first mobile app with the same small-scope, local-first approach used in the web projects.
+**Covers:** Flutter + Dart task app, Material UI, `shared_preferences` persistence, filter state, widget/unit tests.  
+**Proves:** a small but properly structured mobile app with local-first state and testable logic.
 
 
 ### Stage 10 - NestJS Notes (Built)

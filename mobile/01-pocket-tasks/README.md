@@ -1,33 +1,47 @@
-﻿# Pocket Tasks (Mobile)
+﻿# Pocket Tasks (Flutter)
 
-A small Expo + React Native task app. First mobile project in this repo - kept intentionally simple to practice the mobile fundamentals.
+A small local-first task app built with **Flutter** and **Dart**. It replaces the earlier Expo prototype with a proper mobile project structure and tests.
 
 ## What it does
 
 - Add, complete, and delete tasks
 - Filter: All / Active / Done
-- Persists locally on device with AsyncStorage
-- Works on Android, iOS, and web (via Expo)
+- Persists tasks on device with `shared_preferences`
+- Shows remaining-task count and clear-completed action
+
+## Project structure
+
+```text
+lib/
+  main.dart                 # App entry
+  models/task.dart          # Task model (immutable, JSON serialization)
+  services/task_store.dart  # Load/save tasks
+  screens/home_screen.dart  # UI + state
+test/
+  task_test.dart           # Unit tests (model/filter logic)
+  widget_test.dart          # Widget smoke test
+```
 
 ## Run
 
+Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install) and an emulator/device.
+
 ```bash
 cd mobile/01-pocket-tasks
-npm install
-npm run start
+flutter pub get
+flutter create . --platforms=android,ios,web   # first time only, generates platform folders
+flutter run
 ```
 
-Then scan the QR code with Expo Go (Android/iOS), or press `a` for Android emulator, `i` for iOS simulator (macOS), `w` for web.
+## Verify
 
-## Concepts practiced
-
-- React Native core components (`View`, `Text`, `TextInput`, `FlatList`, `Pressable`)
-- State + derived values (`remaining`, filtered list)
-- Local persistence with `@react-native-async-storage/async-storage`
-- Basic accessibility labels/roles
-- Safe area + keyboard-aware layout
+```bash
+flutter analyze
+flutter test
+```
 
 ## Notes
 
 - No backend, no auth - local-only by design.
-- Built with Expo (managed workflow) for easy device testing.
+- State is kept simple (`setState`) to match the app's small scope.
+- Persistence is injected in tests via an in-memory store.
