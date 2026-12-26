@@ -58,7 +58,7 @@ Queries are typed: `repo.find({ where: { ownerId }, order: { updatedAt: "DESC" }
 ## 6. Authentication vs authorization
 
 - **Authentication** (who are you?): `/auth/register` hashes the password with bcrypt; `/auth/login` verifies it and signs a JWT. The strategy validates the token on later requests.
-- **Authorization** (what can you do?): `NotesService.findOneOwned` compares `note.ownerId` with the token's user id and throws `403`/`404` appropriately. A valid token alone is not enough.
+- **Authorization** (what can you do?): `NotesService.findOneOwned` filters by `ownerId` and throws `404` when a note does not belong to the token's user (hiding existence rather than revealing it with `403`). A valid token alone is not enough.
 
 Tokens are stored in `localStorage` by the client and sent as `Authorization: Bearer <token>`. A real production app would also handle refresh tokens and XSS-safe cookie storage.
 
@@ -78,7 +78,7 @@ The WebSocket gateway (`notes/notes.gateway.ts`) pushes a `notes:changed` event 
 
 ## 10. Testing strategy
 
-The e2e test (`test/app.e2e.spec.ts`) boots a real Nest app with an in-memory SQL.js database and a mocked gateway, then drives it over HTTP with Supertest. It proves auth, validation, ownership, and CRUD together. Unit tests would target a single service; e2e tests prove the wiring.
+The e2e tests (`test/app.e2e.spec.ts`, 3 cases) boot a real Nest app with an in-memory SQL.js database and a mocked gateway, then drive it over HTTP with Supertest. They prove auth, validation, and CRUD together, plus rejection of unauthenticated or invalid requests. Unit tests would target a single service; e2e tests prove the wiring.
 
 ## 11. Honest trade-offs
 

@@ -6,7 +6,7 @@ A small, modern full-stack project built to teach backend architecture with **Ne
 
 | Layer | Tech |
 | --- | --- |
-| API | NestJS 11, TypeScript, TypeORM + SQL.js (SQLite in JS), Passport + JWT, bcrypt, class-validator, Swagger, Socket.IO |
+| API | NestJS 11, TypeScript, TypeORM + SQL.js (SQLite in JS), Passport + JWT, bcryptjs, class-validator, Swagger, Socket.IO |
 | Client | React 19, Vite, TypeScript, socket.io-client |
 | Tests | Jest + Supertest (e2e) |
 

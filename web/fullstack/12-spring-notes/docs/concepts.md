@@ -89,6 +89,6 @@ Ownership is enforced by querying `where id = :id and owner.id = :ownerId`; anot
 - H2 in-memory is ideal for zero-setup learning; PostgreSQL would be the production upgrade.
 - JWT logout only revokes the refresh token; access tokens remain valid until expiry.
 - Roles exist in the model but there is no admin UI or role-specific endpoint yet.
-- The SSE bus is process-local and emits to every connected client; production needs per-user channels.
+- The SSE bus is process-local: it already isolates streams per user id, but multiple API instances would need external fan-out (e.g. Redis pub/sub) so events reach every replica.
 - The wrapper on Windows was simplified to invoke the bundled Maven Wrapper jar directly because the generated `.cmd` had a UTF-8 BOM that PowerShell could not run.
 

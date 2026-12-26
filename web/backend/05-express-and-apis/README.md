@@ -220,4 +220,4 @@ rules, pagination, and an automated test suite.
 ## Notes
 
 - [`docs/notes.md`](./docs/notes.md) - concise takeaways for this stage.
-- Back to the [repository overview](../../README.md) or the [roadmap](../../ROADMAP.md).
+- Back to the [repository overview](../../../README.md) or the [roadmap](../../../ROADMAP.md).

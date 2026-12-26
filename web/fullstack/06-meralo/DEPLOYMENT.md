@@ -22,7 +22,6 @@ default Node runtime for `/api/quotations/[id]/pdf`.
 Set these in the hosting panel or a `.env.local` file on the server:
 
 ```bash
-APP_URL=https://quotes.example.ls
 JWT_SECRET=<at least 32 random characters>
 DB_HOST=<mysql host>
 DB_PORT=3306
@@ -135,7 +134,7 @@ the request being seen as HTTPS.
   The admin account is for provisioning only.
 - **Backups:** schedule `mysqldump` or use the managed MySQL backup feature.
   Quotations and customer records are the business's history.
-- **Sessions:** JWTs are stateless for 7 days and verified with the `meralo`
+- **Sessions:** JWTs are stateless for 8 hours and verified with the `meralo`
   issuer and `meralo-app` audience. `JWT_SECRET` must be at least 32 characters;
   rotating it signs everyone out. There is no server-side session table.
 - **Headers and indexing:** responses set CSP, HSTS, `X-Content-Type-Options`,

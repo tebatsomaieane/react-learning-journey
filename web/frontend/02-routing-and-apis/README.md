@@ -10,7 +10,7 @@ navigates, guards routes, and loads remote data safely.
 
 ## Run
 
-Requires Node.js 18+.
+Requires Node.js 20.19+ or 22.12+ (Vite 8).
 
 ```bash
 npm install

@@ -16,7 +16,7 @@ The goal is simple: understand every concept, rebuild each project from scratch,
 | 6 | [06-meralo](./web/fullstack/06-meralo/) | Full-stack | Next.js 14, TypeScript, MySQL, Tailwind, PDFKit | Built |
 | 7 | [07-focus-timer](./web/frontend/07-focus-timer/) | Frontend | React 19, Vite, Web Audio, localStorage | Built |
 | 8 | [08-reading-list](./web/frontend/08-reading-list/) | Frontend | TypeScript, Vite, DOM APIs, localStorage | Built |
-| 9 | [01-pocket-tasks](./mobile/01-pocket-tasks/) | Mobile | Expo, React Native, TypeScript, AsyncStorage | Built |
+| 9 | [01-pocket-tasks](./mobile/01-pocket-tasks/) | Mobile | Flutter, Dart, `shared_preferences` | Built |
 | 10 | [10-nestjs-notes](./web/fullstack/10-nestjs-notes/) | Full-stack | NestJS, TypeORM, JWT, Socket.IO, React | Built |
 | 11 | [11-django-notes](./web/fullstack/11-django-notes/) | Full-stack | Django 6, DRF, JWT, SSE, React | Built |
 | 12 | [12-spring-notes](./web/fullstack/12-spring-notes/) | Full-stack | Spring Boot 3.3, JPA, JWT, SSE, React | Built |
@@ -181,7 +181,7 @@ flutter test
 
 ## Quick Start
 
-Every project is independent:
+Every project is independent. For the Node.js frontend projects:
 
 ```bash
 cd <project-folder>
@@ -189,7 +189,9 @@ npm install
 npm run dev
 ```
 
-Check each project's `README.md` for prerequisites, environment variables, ports, and test commands.
+Full-stack projects run an API and a client in separate folders, and the Django,
+Spring Boot, and Flutter projects use their own toolchains. Check each project's
+`README.md` for prerequisites, environment variables, ports, and test commands.
 
 ## Engineering Guidelines
 

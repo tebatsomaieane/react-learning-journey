@@ -10,7 +10,7 @@ Express server owns the data and validation, and notes are stored in a JSON file
 
 ## Run
 
-Requires Node.js 18+. Open **two terminals**.
+Requires Node.js 20.19+ or 22.12+ (Vite 8). Open **two terminals**.
 
 ```bash
 # terminal 1 - the Express API on http://localhost:4000

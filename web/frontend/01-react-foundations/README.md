@@ -27,7 +27,7 @@ written the way it is.
 - **1 app shell** - a small custom hash router, dark/light theme, persistent
   progress tracking, and a responsive layout.
 - **5 documentation files** in [`docs/`](./docs) - course map, React mental
-  model, JavaScript primer, and a walkthrough for each project.
+  model, JavaScript primer, and walkthroughs for TaskPocket and Weather Forecaster.
 - **Zero UI dependencies** - plain React + plain CSS. No component library, no
   icon package, no crypto randomness package. Everything is readable.
 
@@ -35,7 +35,7 @@ written the way it is.
 
 ## Quick start
 
-Requires **Node.js 18+** (this project was built with Node 24) and npm.
+Requires **Node.js 20.19+ or 22.12+** (Vite 8) and npm.
 
 ```bash
 # from the 01-react-foundations folder

@@ -22,7 +22,6 @@ Apps that own both a UI and a server/database.
 - `11-django-notes` - Django 6 + DRF + JWT + SSE notes app
 - `12-spring-notes` - Spring Boot 3.3 + JPA + JWT + SSE notes app
 
-Each project is self-contained: `cd` into it, `npm install`, then `npm run dev`.
 See [`frontend/README.md`](./frontend/README.md) and
 [`fullstack/README.md`](./fullstack/README.md) for details.
 
@@ -33,5 +32,9 @@ Standalone web APIs with no bundled UI.
 - `05-express-and-apis` - Express + SQLite task-manager API (JWT, validation, tests)
 
 See [`backend/README.md`](./backend/README.md) for details.
+
+Each project is self-contained with its own setup: the frontend apps use
+`npm install` + `npm run dev`, while full-stack and backend apps have separate
+API/client folders or their own toolchains (Django, Spring Boot, MySQL).
 
 Back to the [repository overview](../README.md).

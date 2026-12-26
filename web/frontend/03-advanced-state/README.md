@@ -9,7 +9,7 @@ are visible side by side instead of hidden behind a single library.
 
 ## Run
 
-Requires Node.js 18+.
+Requires Node.js 20.19+ or 22.12+ (Vite 8).
 
 ```bash
 npm install

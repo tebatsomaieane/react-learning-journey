@@ -14,7 +14,7 @@ Django calls its pattern MVT. The **Model** describes data, the **View** handles
 
 ## 3. Query optimization
 
-`NoteViewSet.get_queryset()` uses `select_related("owner")` (a SQL JOIN for a foreign key) and `prefetch_related("activities__actor")` (a second query fetched in bulk) to avoid the N+1 query problem: one query per row.
+`NoteViewSet.get_queryset()` uses `select_related("owner")` (a SQL JOIN for a foreign key) and `prefetch_related("activities__actor")` (a second query fetched in bulk) to avoid the N+1 query problem: one extra query per row.
 
 ## 4. Serializers
 
@@ -46,7 +46,7 @@ Django's admin is a ready-made data management UI. `admin.py` registers models w
 
 ## 10. REST plus Server-Sent Events
 
-REST handles CRUD over `/api/notes/`. `NoteEventStreamView` adds a second API style: a `StreamingHttpResponse` with `text/event-stream` that holds the connection open and emits `notes.changed` when data changes. SSE is one-way (server to client) and simpler than WebSocket; the client uses `EventSource`.
+REST handles CRUD over `/api/notes/`. `NoteEventStreamView` adds a second API style: a `StreamingHttpResponse` with `text/event-stream` that holds the connection open and emits `notes.changed` when data changes. SSE is one-way (server to client) and simpler than WebSocket; because the browser's `EventSource` cannot send an `Authorization` header, the client reads the authenticated stream with `fetch` and a `ReadableStream`.
 
 ## 11. OpenAPI and tests
 

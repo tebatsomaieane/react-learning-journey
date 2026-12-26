@@ -29,7 +29,8 @@ settings screen.
 - `register` creates the user and business in one transaction, hashes the
   password with bcrypt, and starts a session.
 - `createSession` signs an HS256 JWT with `jose` and writes it to
-  `meralo_session`: `httpOnly`, `sameSite: "lax"`, `secure` in production, 7 days.
+  `meralo_session` (`__Host-meralo_session` in production): `httpOnly`,
+  `sameSite: "strict"`, `secure` in production, 8 hours.
 - `middleware.ts` verifies the token for `/dashboard`, `/quotations`,
   `/customers`, `/business`, `/settings`, and bounces signed-in users away from
   `/login` and `/register`. It runs on the edge before a page renders.

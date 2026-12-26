@@ -48,19 +48,23 @@ npm run build
 12-spring-notes/
 ├── api/
 │   ├── pom.xml                              Spring Boot starters + JWT + OpenAPI
+│   ├── .env.example                         Example JWT secret
 │   ├── .mvn/wrapper/                        Maven Wrapper files
-│   └── src/main/java/com/example/springnotes/
-│       ├── SpringNotesApplication.java
-│       ├── config/                          Security, CORS, interceptors, OpenAPI
-│       ├── domain/                          JPA entities and enums
-│       ├── dto/                             Validated request/response records
-│       ├── event/                           NoteChangedEvent
-│       ├── exception/                       Domain exceptions
-│       ├── mapper/                          Entity -> DTO mapping
-│       ├── repository/                      Spring Data JPA repositories
-│       ├── security/                        UserDetails, JWT filter
-│       ├── service/                         Auth, notes, token rotation, SSE bus
-│       └── web/                             Controllers, exception advice, timing
+│   └── src/main/
+│       ├── resources/application.properties  Port 8081, H2, JWT, springdoc
+│       └── java/com/example/springnotes/
+│           ├── SpringNotesApplication.java
+│           ├── aop/                         Method timing aspect
+│           ├── config/                      Security, CORS, interceptors, OpenAPI
+│           ├── domain/                      JPA entities and enums
+│           ├── dto/                         Validated request/response records
+│           ├── event/                       NoteChangedEvent
+│           ├── exception/                   Domain exceptions
+│           ├── mapper/                      Entity -> DTO mapping
+│           ├── repository/                  Spring Data JPA repositories
+│           ├── security/                    UserDetails, JWT filter
+│           ├── service/                     Auth, notes, token rotation, SSE bus
+│           └── web/                         Controllers, exception advice, timing
 ├── client/src/App.tsx                       Auth, CRUD, filters, SSE updates
 └── docs/concepts.md                         Concepts explained
 ```

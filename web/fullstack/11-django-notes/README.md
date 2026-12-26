@@ -63,4 +63,14 @@ npm run dev
 - REST CRUD + Server-Sent Events as a second API style
 - OpenAPI schema/Swagger and automated tests
 
+## Verify
+
+```bash
+cd web/fullstack/11-django-notes/api
+.venv\Scripts\python.exe manage.py test        # 3 APITestCase tests
+```
+
+`.env.example` lists the supported environment variables; set them in your shell
+(or your process manager) because this project does not auto-load `.env` files.
+
 See [docs/concepts.md](./docs/concepts.md).

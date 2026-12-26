@@ -150,7 +150,8 @@ quotations cannot be deleted (`ON DELETE RESTRICT`), so history stays intact.
 
 ## API
 
-All `/api` routes except auth require the `meralo_session` httpOnly cookie.
+All `/api` routes except auth require the session httpOnly cookie
+(`meralo_session` in development, `__Host-meralo_session` in production).
 Errors return `{ "error": "..." }` with an appropriate status code.
 
 | Method | Path | Body / query | Success |
@@ -197,9 +198,10 @@ is still required and is used to create or update the customer record.
 
 ## Design decisions
 
-- **Custom auth, not an auth library.** Passwords are hashed with bcrypt; a
-  7-day HS256 JWT is stored in an httpOnly, same-site cookie. Middleware verifies
-  the token at the edge, so protected pages never render for anonymous users.
+- **Custom auth, not an auth library.** Passwords are hashed with bcrypt; an
+  8-hour HS256 JWT is stored in an httpOnly, `SameSite=Strict` cookie.
+  Middleware verifies the token at the edge, so protected pages never render
+  for anonymous users.
 - **MySQL with `mysql2`, no ORM.** The schema is explicit SQL, queries are
   parameterised, and the pool uses `decimalNumbers: true` so money arrives as
   numbers rather than strings.
